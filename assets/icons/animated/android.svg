@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Android">
+  <style>
+    .stroke-draw {
+      stroke-dasharray: 350;
+      stroke-dashoffset: 350;
+      opacity: 0;
+      animation: blueprintDraw 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes blueprintDraw {
+      0% {
+        stroke-dashoffset: 350;
+        opacity: 0;
+      }
+      5% {
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+  </style>
+  <path d="M 11 25 A 13 13 0 0 1 37 25 Z" class="stroke-draw" style="animation-delay: 0ms;">
+    <animate attributeName="stroke-dashoffset" from="350" to="0" begin="0.00s" dur="1.2s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
+    <animate attributeName="opacity" from="0" to="1" begin="0.00s" dur="0.1s" fill="freeze" />
+  </path>
+  <path d="M 17 13 L 13.5 7.5" class="stroke-draw" style="animation-delay: 50ms;">
+    <animate attributeName="stroke-dashoffset" from="350" to="0" begin="0.05s" dur="1.2s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
+    <animate attributeName="opacity" from="0" to="1" begin="0.05s" dur="0.1s" fill="freeze" />
+  </path>
+  <path d="M 31 13 L 34.5 7.5" class="stroke-draw" style="animation-delay: 100ms;">
+    <animate attributeName="stroke-dashoffset" from="350" to="0" begin="0.10s" dur="1.2s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
+    <animate attributeName="opacity" from="0" to="1" begin="0.10s" dur="0.1s" fill="freeze" />
+  </path>
+  <circle cx="18.5" cy="19.5" r="1.5" class="stroke-draw" style="animation-delay: 150ms;">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" begin="0.15s" dur="1.0s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
+    <animate attributeName="opacity" from="0" to="1" begin="0.15s" dur="0.1s" fill="freeze" />
+  </circle>
+  <circle cx="29.5" cy="19.5" r="1.5" class="stroke-draw" style="animation-delay: 200ms;">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" begin="0.20s" dur="1.0s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
+    <animate attributeName="opacity" from="0" to="1" begin="0.20s" dur="0.1s" fill="freeze" />
+  </circle>
+  <path d="M 11 28 H 37" class="stroke-draw" style="animation-delay: 250ms;">
+    <animate attributeName="stroke-dashoffset" from="350" to="0" begin="0.25s" dur="1.2s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
+    <animate attributeName="opacity" from="0" to="1" begin="0.25s" dur="0.1s" fill="freeze" />
+  </path>
+</svg>

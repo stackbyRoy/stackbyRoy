@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 180" width="100%" height="180" fill="none">
+  <rect x="1" y="1" width="418" height="178" rx="8" fill="#131317" stroke="#222226" stroke-width="1" />
+
+  <g transform="translate(20, 24)">
+    <text x="0" y="0" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="10" font-weight="600" letter-spacing="1">SYSTEM METRICS / STACK</text>
+    <text x="0" y="24" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="15" font-weight="600">Core Language Distribution</text>
+  </g>
+
+  <!-- Progress bar composite -->
+  <g transform="translate(20, 68)">
+    <!-- Background track -->
+    <rect x="0" y="0" width="380" height="8" rx="4" fill="#1A1A22" />
+    <!-- Kotlin segment (Blue) -->
+    <rect x="0" y="0" width="136" height="8" rx="4" fill="#2F80ED" />
+    <!-- Python segment (Teal/Cyan) -->
+    <rect x="139" y="0" width="106" height="8" rx="0" fill="#3B82F6" />
+    <!-- JS/Web segment (Cobalt light) -->
+    <rect x="248" y="0" width="80" height="8" rx="0" fill="#60A5FA" />
+    <!-- C++ segment (Muted) -->
+    <rect x="331" y="0" width="49" height="8" rx="4" fill="#515155" />
+  </g>
+
+  <!-- Legend 2x2 grid -->
+  <g transform="translate(20, 102)" font-family="'Geist Mono', monospace" font-size="11">
+    <!-- Kotlin -->
+    <circle cx="4" cy="5" r="4" fill="#2F80ED" />
+    <text x="16" y="9" fill="#F5F5F7">Kotlin <tspan fill="#86868B">36% (Annota Native)</tspan></text>
+
+    <!-- Python -->
+    <circle cx="214" cy="5" r="4" fill="#3B82F6" />
+    <text x="226" y="9" fill="#F5F5F7">Python <tspan fill="#86868B">28% (MinimalPlayer)</tspan></text>
+
+    <!-- JavaScript -->
+    <circle cx="4" cy="31" r="4" fill="#60A5FA" />
+    <text x="16" y="35" fill="#F5F5F7">JavaScript <tspan fill="#86868B">21% (Web Systems)</tspan></text>
+
+    <!-- C++ -->
+    <circle cx="214" cy="31" r="4" fill="#515155" />
+    <text x="226" y="35" fill="#F5F5F7">C++ <tspan fill="#86868B">15% (Algorithms)</tspan></text>
+  </g>
+
+  <!-- Bottom timestamp / source -->
+  <g transform="translate(20, 162)">
+    <text x="0" y="0" fill="#3E3E46" font-family="'Geist Mono', monospace" font-size="9">METRIC::STACKBYROY_SRC_ANALYSIS</text>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 142" width="100%" height="142" fill="none">
+  <rect x="1" y="1" width="738" height="140" rx="8" fill="#0E0E12" stroke="#222226" stroke-width="1" />
+
+  <g transform="translate(24, 28)">
+    <text x="0" y="0" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="11" font-weight="600" letter-spacing="1">03 / DESIGN SYSTEM &amp; MANIFESTO</text>
+  </g>
+
+  <g transform="translate(24, 56)">
+    <text x="0" y="0" fill="#F5F5F7" font-family="'Geist', 'Inter', -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.3">PORTFOLIO</text>
+  </g>
+
+  <g transform="translate(24, 82)">
+    <text x="0" y="0" fill="#86868B" font-family="'Geist', 'Inter', -apple-system, sans-serif" font-size="13" font-weight="400">Personal portfolio website &amp; visual representation of purposeful engineering and restraint.</text>
+  </g>
+
+  
+        <g transform="translate(24, 105)">
+          <rect width="52.0" height="20" rx="3" fill="#18181D" stroke="#222228" stroke-width="1" />
+          <text x="26.0" y="13.5" text-anchor="middle" fill="#86868B" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.5">HTML5</text>
+        </g>
+        
+        <g transform="translate(84.0, 105)">
+          <rect width="95.2" height="20" rx="3" fill="#18181D" stroke="#222228" stroke-width="1" />
+          <text x="47.6" y="13.5" text-anchor="middle" fill="#86868B" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.5">VANILLA CSS</text>
+        </g>
+        
+        <g transform="translate(187.2, 105)">
+          <rect width="88.0" height="20" rx="3" fill="#18181D" stroke="#222228" stroke-width="1" />
+          <text x="44.0" y="13.5" text-anchor="middle" fill="#86868B" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.5">JAVASCRIPT</text>
+        </g>
+        
+
+  
+        <g transform="translate(560, 24)" opacity="0.9">
+          <rect x="0" y="0" width="130" height="96" rx="4" fill="#0A0A0C" stroke="#222228" stroke-width="1.5" />
+          <line x1="0" y1="16" x2="130" y2="16" stroke="#1A1A22" stroke-width="1" />
+          <circle cx="8" cy="8" r="2" fill="#313136" />
+          <circle cx="15" cy="8" r="2" fill="#313136" />
+          <circle cx="22" cy="8" r="2" fill="#313136" />
+          <circle cx="65" cy="54" r="12" fill="#131317" stroke="#2F80ED" stroke-width="1" />
+          <circle cx="65" cy="54" r="4" fill="#2F80ED" />
+          <line x1="25" y1="40" x2="53" y2="50" stroke="#222228" stroke-width="1" />
+          <circle cx="25" cy="40" r="3" fill="#515155" />
+          <line x1="105" y1="40" x2="77" y2="50" stroke="#222228" stroke-width="1" />
+          <circle cx="105" cy="40" r="3" fill="#515155" />
+          <line x1="65" y1="66" x2="65" y2="82" stroke="#222228" stroke-width="1" />
+          <circle cx="65" cy="82" r="3" fill="#515155" />
+          <text x="65" y="112" text-anchor="middle" fill="#515155" font-family="'Geist Mono', monospace" font-size="8">DESIGN SYSTEM · VANILLA</text>
+        </g>
+        
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="GitHub">
+  <style>
+    .stroke-draw {
+      stroke-dasharray: 350;
+      stroke-dashoffset: 350;
+      opacity: 0;
+      animation: blueprintDraw 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes blueprintDraw {
+      0% {
+        stroke-dashoffset: 350;
+        opacity: 0;
+      }
+      5% {
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+  </style>
+  <path d="M 24 6 C 14.06 6 6 14.06 6 24 C 6 31.95 11.16 38.7 18.32 41.08 C 19.22 41.25 19.55 40.69 19.55 40.21 C 19.55 39.79 19.53 38.25 19.53 36.7 C 14.53 37.78 13.48 34.58 13.48 34.58 C 12.66 32.5 11.48 31.95 11.48 31.95 C 9.85 30.84 11.6 30.86 11.6 30.86 C 13.4 30.99 14.35 32.72 14.35 32.72 C 15.95 35.46 18.55 34.67 19.57 34.21 C 19.73 33.05 20.2 32.25 20.71 31.81 C 16.72 31.36 12.52 29.81 12.52 22.91 C 12.52 20.94 13.22 19.33 14.37 18.07 C 14.18 17.61 13.56 15.78 14.55 13.31 C 14.55 13.31 16.06 12.83 19.5 15.16 C 20.94 14.76 22.47 14.56 24 14.55 C 25.53 14.56 27.06 14.76 28.5 15.16 C 31.94 12.83 33.45 13.31 33.45 13.31 C 34.44 15.78 33.82 17.61 33.63 18.07 C 34.78 19.33 35.48 20.94 35.48 22.91 C 35.48 29.83 31.27 31.35 27.27 31.8 C 27.91 32.35 28.48 33.44 28.48 35.12 C 28.48 37.53 28.46 39.48 28.46 40.21 C 28.46 40.7 28.78 41.27 29.69 41.08 C 36.84 38.69 42 31.95 42 24 C 42 14.06 33.94 6 24 6 Z" class="stroke-draw" style="animation-delay: 360ms;">
+    <animate attributeName="stroke-dashoffset" from="350" to="0" begin="0.36s" dur="1.2s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
+    <animate attributeName="opacity" from="0" to="1" begin="0.36s" dur="0.1s" fill="freeze" />
+  </path>
+</svg>

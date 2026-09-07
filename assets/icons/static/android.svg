@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Android">
+  <path d="M 11 25 A 13 13 0 0 1 37 25 Z" />
+  <path d="M 17 13 L 13.5 7.5" />
+  <path d="M 31 13 L 34.5 7.5" />
+  <circle cx="18.5" cy="19.5" r="1.5" />
+  <circle cx="29.5" cy="19.5" r="1.5" />
+  <path d="M 11 28 H 37" />
+</svg>
