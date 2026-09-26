@@ -76,23 +76,29 @@ Flagship and primary software projects engineered from real friction points.
 
 <br/>
 
-<!-- PROJECT 02: MINIMALPLAYER -->
+<!-- PROJECT 02: BRACKETX -->
 <table width="100%" style="border-collapse: collapse;">
   <tr>
     <td>
-      <a href="https://github.com/stackbyRoy/MinimalPlayer">
-        <img src="./assets/cards/minimalplayer_card.svg" width="100%" alt="02 / MINIMALPLAYER - Desktop Audio Player" />
+      <a href="https://github.com/stackbyRoy/BracketX">
+        <img src="./assets/cards/bracketx_card.svg" width="100%" alt="02 / BRACKETX - Mobile-First Tournament Management Platform" />
       </a>
       <br/><br/>
-      <h4>02 — MINIMALPLAYER</h4>
+      <h4>02 — BRACKETX &nbsp;<code>TOURNAMENT PLATFORM</code></h4>
       <p>
-        A lightweight native desktop music player built for distraction-free listening. Focuses on minimal memory footprint, instant startup, and clean local library playback without streaming bloat.
+        A mobile-first tournament management platform engineered for creating, organizing, and running gaming tournaments with automated draws, brackets, standings, and match progression.
+      </p>
+      <ul>
+        <li><b>Automated Draw Engine:</b> Instant generation of single-elimination, double-elimination, and round-robin brackets with deterministic seeding and automatic progression.</li>
+        <li><b>Mobile Client &amp; Web Portal:</b> Modern Android client built with Jetpack Compose paired with a responsive web portal for live tournament spectator brackets.</li>
+        <li><b>Real-Time Architecture:</b> Powered by Supabase and PostgreSQL with Row Level Security (RLS) policies and instant match result synchronization.</li>
+      </ul>
+      <p>
+        <b>Tech Stack:</b> &nbsp;<code>Kotlin</code> &nbsp;·&nbsp; <code>Jetpack Compose</code> &nbsp;·&nbsp; <code>Supabase (PostgreSQL)</code> &nbsp;·&nbsp; <code>TypeScript / React</code>
       </p>
       <p>
-        <b>Tech Stack:</b> &nbsp;<code>Python</code> &nbsp;·&nbsp; <code>PySide6 (Qt)</code> &nbsp;·&nbsp; <code>Native OS Audio APIs</code>
-      </p>
-      <p>
-        <a href="https://github.com/stackbyRoy/MinimalPlayer"><b>View Repository on GitHub →</b></a>
+        <a href="https://bracketx.vercel.app/"><b>Live Web Portal ↗</b></a> &nbsp;&nbsp;·&nbsp;&nbsp;
+        <a href="https://github.com/stackbyRoy/BracketX"><b>View Repository on GitHub →</b></a>
       </p>
     </td>
   </tr>

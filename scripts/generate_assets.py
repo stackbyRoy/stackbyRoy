@@ -184,55 +184,96 @@ def generate_static_svg(key, data):
 
 def generate_animated_svg(key, data, delay_ms=0):
     delay_s = delay_ms / 1000.0
-    elements_xml = []
+    bg_elements_xml = []
+    anim_elements_xml = []
+
     for i, elem in enumerate(data["elements"]):
-        elem_delay = delay_s + (i * 0.05)
+        elem_delay = delay_s + (i * 0.08)
         elem_delay_ms = int(elem_delay * 1000)
         etype = elem[0]
+
         if etype == 'path':
             d = elem[1]
-            elements_xml.append(f'''  <path d="{d}" class="stroke-draw" style="animation-delay: {elem_delay_ms}ms;">
-    <animate attributeName="stroke-dashoffset" from="350" to="0" begin="{elem_delay:.2f}s" dur="1.2s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
-    <animate attributeName="opacity" from="0" to="1" begin="{elem_delay:.2f}s" dur="0.1s" fill="freeze" />
-  </path>''')
+            bg_elements_xml.append(f'    <path d="{d}" class="blueprint-bg" />')
+            anim_elements_xml.append(f'''    <path d="{d}" class="blueprint-draw" pathLength="100" style="animation-delay: {elem_delay_ms}ms;">
+      <animate attributeName="stroke-dashoffset" values="100; 100; 0; 0; 100; 100" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="{elem_delay:.2f}s" />
+      <animate attributeName="opacity" values="0; 1; 1; 1; 0; 0" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="{elem_delay:.2f}s" />
+    </path>''')
         elif etype == 'circle':
             cx, cy, r = elem[1]
-            elements_xml.append(f'''  <circle cx="{cx}" cy="{cy}" r="{r}" class="stroke-draw" style="animation-delay: {elem_delay_ms}ms;">
-    <animate attributeName="stroke-dashoffset" from="100" to="0" begin="{elem_delay:.2f}s" dur="1.0s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
-    <animate attributeName="opacity" from="0" to="1" begin="{elem_delay:.2f}s" dur="0.1s" fill="freeze" />
-  </circle>''')
+            bg_elements_xml.append(f'    <circle cx="{cx}" cy="{cy}" r="{r}" class="blueprint-bg" />')
+            anim_elements_xml.append(f'''    <circle cx="{cx}" cy="{cy}" r="{r}" class="blueprint-draw" pathLength="100" style="animation-delay: {elem_delay_ms}ms;">
+      <animate attributeName="stroke-dashoffset" values="100; 100; 0; 0; 100; 100" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="{elem_delay:.2f}s" />
+      <animate attributeName="opacity" values="0; 1; 1; 1; 0; 0" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="{elem_delay:.2f}s" />
+    </circle>''')
         elif etype == 'ellipse':
             cx, cy, rx, ry, deg = elem[1]
             rot = f' transform="rotate({deg} {cx} {cy})"' if deg != 0 else ''
-            elements_xml.append(f'''  <ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"{rot} class="stroke-draw" style="animation-delay: {elem_delay_ms}ms;">
-    <animate attributeName="stroke-dashoffset" from="200" to="0" begin="{elem_delay:.2f}s" dur="1.2s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
-    <animate attributeName="opacity" from="0" to="1" begin="{elem_delay:.2f}s" dur="0.1s" fill="freeze" />
-  </ellipse>''')
+            bg_elements_xml.append(f'    <ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"{rot} class="blueprint-bg" />')
+            anim_elements_xml.append(f'''    <ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"{rot} class="blueprint-draw" pathLength="100" style="animation-delay: {elem_delay_ms}ms;">
+      <animate attributeName="stroke-dashoffset" values="100; 100; 0; 0; 100; 100" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="{elem_delay:.2f}s" />
+      <animate attributeName="opacity" values="0; 1; 1; 1; 0; 0" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="{elem_delay:.2f}s" />
+    </ellipse>''')
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="{data["name"]}">
   <style>
-    .stroke-draw {{
-      stroke-dasharray: 350;
-      stroke-dashoffset: 350;
+    .blueprint-bg {{
+      stroke: #2F80ED;
+      opacity: 0.18;
+      stroke-width: 2;
+    }}
+    .blueprint-draw {{
+      stroke: #2F80ED;
+      stroke-width: 2;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
       opacity: 0;
-      animation: blueprintDraw 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      animation: blueprintDraw 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }}
     @keyframes blueprintDraw {{
       0% {{
-        stroke-dashoffset: 350;
+        stroke-dashoffset: 100;
         opacity: 0;
       }}
       5% {{
         opacity: 1;
       }}
-      100% {{
+      35% {{
         stroke-dashoffset: 0;
         opacity: 1;
       }}
+      75% {{
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }}
+      90% {{
+        stroke-dashoffset: 100;
+        opacity: 0;
+      }}
+      100% {{
+        stroke-dashoffset: 100;
+        opacity: 0;
+      }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .blueprint-draw {{
+        animation: none;
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }}
+      .blueprint-bg {{
+        display: none;
+      }}
     }}
   </style>
-{chr(10).join(elements_xml)}
+  <g class="blueprint-base">
+{chr(10).join(bg_elements_xml)}
+  </g>
+  <g class="blueprint-active">
+{chr(10).join(anim_elements_xml)}
+  </g>
 </svg>'''
+
 
 def generate_hero_banner():
     return '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="100%" height="220" fill="none">
@@ -330,23 +371,39 @@ def generate_project_card_svg(number, name, category, desc, tags, is_flagship=Fa
           <text x="65" y="112" text-anchor="middle" fill="#515155" font-family="'Geist Mono', monospace" font-size="8">OFFLINE-FIRST · NATIVE</text>
         </g>
         '''
-    elif name == "MINIMALPLAYER":
+    elif name == "BRACKETX":
         wireframe_svg = '''
-        <g transform="translate(560, 24)" opacity="0.9">
+        <g transform="translate(560, 24)" opacity="0.95">
           <rect x="0" y="0" width="130" height="96" rx="6" fill="#0A0A0C" stroke="#222228" stroke-width="1.5" />
-          <line x1="15" y1="35" x2="15" y2="45" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" />
-          <line x1="25" y1="28" x2="25" y2="52" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" />
-          <line x1="35" y1="20" x2="35" y2="60" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" />
-          <line x1="45" y1="30" x2="45" y2="50" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" />
-          <line x1="55" y1="22" x2="55" y2="58" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" />
-          <line x1="65" y1="34" x2="65" y2="46" stroke="#222228" stroke-width="2" stroke-linecap="round" />
-          <line x1="75" y1="38" x2="75" y2="42" stroke="#222228" stroke-width="2" stroke-linecap="round" />
-          <circle cx="102" cy="40" r="14" fill="#131317" stroke="#2F80ED" stroke-width="1.5" />
-          <polygon points="100,34 108,40 100,46" fill="#2F80ED" />
-          <line x1="15" y1="76" x2="115" y2="76" stroke="#1A1A22" stroke-width="2" />
-          <line x1="15" y1="76" x2="60" y2="76" stroke="#2F80ED" stroke-width="2" />
-          <circle cx="60" cy="76" r="3" fill="#2F80ED" />
-          <text x="65" y="112" text-anchor="middle" fill="#515155" font-family="'Geist Mono', monospace" font-size="8">NATIVE DESKTOP · PYSIDE6</text>
+          <!-- Bracket Tree: Round 1 (Quarterfinals) -->
+          <line x1="12" y1="22" x2="28" y2="22" stroke="#2F80ED" stroke-width="1.5" />
+          <line x1="12" y1="36" x2="28" y2="36" stroke="#515155" stroke-width="1.5" />
+          <line x1="28" y1="22" x2="28" y2="36" stroke="#2F80ED" stroke-width="1.5" />
+          <line x1="28" y1="29" x2="48" y2="29" stroke="#2F80ED" stroke-width="1.5" />
+          <circle cx="28" cy="22" r="2" fill="#2F80ED" />
+
+          <line x1="12" y1="58" x2="28" y2="58" stroke="#515155" stroke-width="1.5" />
+          <line x1="12" y1="72" x2="28" y2="72" stroke="#2F80ED" stroke-width="1.5" />
+          <line x1="28" y1="58" x2="28" y2="72" stroke="#2F80ED" stroke-width="1.5" />
+          <line x1="28" y1="65" x2="48" y2="65" stroke="#2F80ED" stroke-width="1.5" />
+          <circle cx="28" cy="72" r="2" fill="#2F80ED" />
+
+          <!-- Semifinals to Finals -->
+          <line x1="48" y1="29" x2="48" y2="65" stroke="#2F80ED" stroke-width="1.5" />
+          <line x1="48" y1="47" x2="72" y2="47" stroke="#2F80ED" stroke-width="2" />
+          <circle cx="48" cy="47" r="3" fill="#131317" stroke="#2F80ED" stroke-width="1.5" />
+          <circle cx="48" cy="47" r="1.5" fill="#2F80ED" />
+
+          <!-- Finals Trophy Box -->
+          <rect x="74" y="34" width="44" height="26" rx="4" fill="#131317" stroke="#2F80ED" stroke-width="1.5" />
+          <!-- Trophy Icon inside -->
+          <path d="M 88 41 H 104 V 47 C 104 50.5 100 52 96 52 C 92 52 88 50.5 88 47 Z" fill="rgba(47, 128, 237, 0.2)" stroke="#2F80ED" stroke-width="1" />
+          <line x1="96" y1="52" x2="96" y2="56" stroke="#2F80ED" stroke-width="1" />
+          <line x1="92" y1="56" x2="100" y2="56" stroke="#2F80ED" stroke-width="1" />
+          <path d="M 88 43 H 85 C 84 43 84 46 86 47 L 88 47" stroke="#2F80ED" stroke-width="0.8" fill="none" />
+          <path d="M 104 43 H 107 C 108 43 108 46 106 47 L 104 47" stroke="#2F80ED" stroke-width="0.8" fill="none" />
+
+          <text x="65" y="112" text-anchor="middle" fill="#515155" font-family="'Geist Mono', monospace" font-size="8">TOURNAMENT ENGINE · COMPOSE</text>
         </g>
         '''
     elif "PORTFOLIO" in name:
@@ -416,42 +473,42 @@ def generate_languages_card_svg():
     <text x="0" y="24" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="15" font-weight="600">Core Language Distribution</text>
   </g>
 
-  <!-- Progress bar composite -->
+  <!-- Progress bar composite: total width 380 -->
   <g transform="translate(20, 68)">
     <!-- Background track -->
     <rect x="0" y="0" width="380" height="8" rx="4" fill="#1A1A22" />
-    <!-- Kotlin segment (Blue) -->
-    <rect x="0" y="0" width="136" height="8" rx="4" fill="#2F80ED" />
-    <!-- Python segment (Teal/Cyan) -->
-    <rect x="139" y="0" width="106" height="8" rx="0" fill="#3B82F6" />
-    <!-- JS/Web segment (Cobalt light) -->
-    <rect x="248" y="0" width="80" height="8" rx="0" fill="#60A5FA" />
-    <!-- C++ segment (Muted) -->
-    <rect x="331" y="0" width="49" height="8" rx="4" fill="#515155" />
+    <!-- Kotlin segment (Blue) ~69% (262px) -->
+    <rect x="0" y="0" width="262" height="8" rx="4" fill="#2F80ED" />
+    <!-- TypeScript segment (Cyan) ~11.5% (44px) -->
+    <rect x="264" y="0" width="44" height="8" rx="0" fill="#38BDF8" />
+    <!-- PostgreSQL / SQL segment (Indigo) ~6.1% (23px) -->
+    <rect x="310" y="0" width="23" height="8" rx="0" fill="#818CF8" />
+    <!-- Web & Python segment (Muted Slate) ~13.4% (45px) -->
+    <rect x="335" y="0" width="45" height="8" rx="4" fill="#515155" />
   </g>
 
   <!-- Legend 2x2 grid -->
   <g transform="translate(20, 102)" font-family="'Geist Mono', monospace" font-size="11">
     <!-- Kotlin -->
     <circle cx="4" cy="5" r="4" fill="#2F80ED" />
-    <text x="16" y="9" fill="#F5F5F7">Kotlin <tspan fill="#86868B">36% (Annota Native)</tspan></text>
+    <text x="16" y="9" fill="#F5F5F7">Kotlin <tspan fill="#86868B">69.0% (Annota · BracketX)</tspan></text>
 
-    <!-- Python -->
-    <circle cx="214" cy="5" r="4" fill="#3B82F6" />
-    <text x="226" y="9" fill="#F5F5F7">Python <tspan fill="#86868B">28% (MinimalPlayer)</tspan></text>
+    <!-- TypeScript -->
+    <circle cx="214" cy="5" r="4" fill="#38BDF8" />
+    <text x="226" y="9" fill="#F5F5F7">TypeScript <tspan fill="#86868B">11.5% (Web Portal)</tspan></text>
 
-    <!-- JavaScript -->
-    <circle cx="4" cy="31" r="4" fill="#60A5FA" />
-    <text x="16" y="35" fill="#F5F5F7">JavaScript <tspan fill="#86868B">21% (Web Systems)</tspan></text>
+    <!-- PostgreSQL / SQL -->
+    <circle cx="4" cy="31" r="4" fill="#818CF8" />
+    <text x="16" y="35" fill="#F5F5F7">PostgreSQL <tspan fill="#86868B">6.1% (RLS &amp; Schema)</tspan></text>
 
-    <!-- C++ -->
+    <!-- Web & Python -->
     <circle cx="214" cy="31" r="4" fill="#515155" />
-    <text x="226" y="35" fill="#F5F5F7">C++ <tspan fill="#86868B">15% (Algorithms)</tspan></text>
+    <text x="226" y="35" fill="#F5F5F7">Web &amp; Python <tspan fill="#86868B">13.4% (UI &amp; Scripts)</tspan></text>
   </g>
 
   <!-- Bottom timestamp / source -->
   <g transform="translate(20, 162)">
-    <text x="0" y="0" fill="#3E3E46" font-family="'Geist Mono', monospace" font-size="9">METRIC::STACKBYROY_SRC_ANALYSIS</text>
+    <text x="0" y="0" fill="#3E3E46" font-family="'Geist Mono', monospace" font-size="9">METRIC::GITHUB_SRC_ANALYSIS · 8 PUBLIC REPOS</text>
   </g>
 </svg>'''
 
@@ -469,25 +526,25 @@ def generate_activity_card_svg():
   <g transform="translate(20, 68)" font-family="'Geist Mono', monospace" font-size="11">
     <!-- Active Repository -->
     <text x="0" y="10" fill="#86868B">CURRENT SPRINT</text>
-    <text x="140" y="10" fill="#F5F5F7" font-weight="600">stackbyRoy/annota</text>
+    <text x="140" y="10" fill="#F5F5F7" font-weight="600">stackbyRoy/BracketX</text>
     <rect x="320" y="0" width="60" height="16" rx="3" fill="rgba(47, 128, 237, 0.15)" stroke="#2F80ED" stroke-width="0.75" />
     <text x="350" y="11" text-anchor="middle" fill="#2F80ED" font-size="9" font-weight="600">ACTIVE</text>
 
     <!-- Architecture Focus -->
     <text x="0" y="36" fill="#86868B">CORE FOCUS</text>
-    <text x="140" y="36" fill="#F5F5F7">Offline-First Engine</text>
-    <text x="320" y="36" fill="#515155" font-size="10">Room DB</text>
+    <text x="140" y="36" fill="#F5F5F7">Tournament Engine &amp; Sync</text>
+    <text x="320" y="36" fill="#515155" font-size="10">Supabase</text>
 
     <!-- Shipping Philosophy -->
     <text x="0" y="62" fill="#86868B">METHODOLOGY</text>
-    <text x="140" y="62" fill="#F5F5F7">Deliberate &amp; Minimal</text>
-    <text x="320" y="62" fill="#515155" font-size="10">Clean Git</text>
+    <text x="140" y="62" fill="#F5F5F7">Mobile-First Arch</text>
+    <text x="320" y="62" fill="#515155" font-size="10">Compose UI</text>
   </g>
 
   <!-- Bottom cadence indicator -->
   <g transform="translate(20, 162)">
     <circle cx="4" cy="-3" r="3" fill="#2F80ED" />
-    <text x="14" y="0" fill="#86868B" font-family="'Geist Mono', monospace" font-size="9">COMMITS: SYSTEMATIC &amp; INCREMENTAL</text>
+    <text x="14" y="0" fill="#86868B" font-family="'Geist Mono', monospace" font-size="9">CADENCE: SYSTEMATIC &amp; INCREMENTAL COMMITS</text>
     <text x="380" y="0" text-anchor="end" fill="#3E3E46" font-family="'Geist Mono', monospace" font-size="9">BUILD: 200 OK</text>
   </g>
 </svg>'''
@@ -536,16 +593,16 @@ def main():
     with open('assets/cards/annota_card.svg', 'w', encoding='utf-8') as f:
         f.write(annota_card)
 
-    player_card = generate_project_card_svg(
+    bracketx_card = generate_project_card_svg(
         number="02",
-        name="MINIMALPLAYER",
-        category="DESKTOP AUDIO APPLICATION",
-        desc="A lightweight native desktop music player focused on a pure, minimal listening experience.",
-        tags=["PYTHON", "PYSIDE6", "QT", "AUDIO"],
+        name="BRACKETX",
+        category="TOURNAMENT PLATFORM",
+        desc="A mobile-first tournament platform with automated draws, real-time match progression, and live sync.",
+        tags=["KOTLIN", "COMPOSE", "SUPABASE", "TYPESCRIPT"],
         is_flagship=False
     )
-    with open('assets/cards/minimalplayer_card.svg', 'w', encoding='utf-8') as f:
-        f.write(player_card)
+    with open('assets/cards/bracketx_card.svg', 'w', encoding='utf-8') as f:
+        f.write(bracketx_card)
 
     portfolio_card = generate_project_card_svg(
         number="03",

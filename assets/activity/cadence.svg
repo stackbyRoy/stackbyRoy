@@ -10,25 +10,25 @@
   <g transform="translate(20, 68)" font-family="'Geist Mono', monospace" font-size="11">
     <!-- Active Repository -->
     <text x="0" y="10" fill="#86868B">CURRENT SPRINT</text>
-    <text x="140" y="10" fill="#F5F5F7" font-weight="600">stackbyRoy/annota</text>
+    <text x="140" y="10" fill="#F5F5F7" font-weight="600">stackbyRoy/BracketX</text>
     <rect x="320" y="0" width="60" height="16" rx="3" fill="rgba(47, 128, 237, 0.15)" stroke="#2F80ED" stroke-width="0.75" />
     <text x="350" y="11" text-anchor="middle" fill="#2F80ED" font-size="9" font-weight="600">ACTIVE</text>
 
     <!-- Architecture Focus -->
     <text x="0" y="36" fill="#86868B">CORE FOCUS</text>
-    <text x="140" y="36" fill="#F5F5F7">Offline-First Engine</text>
-    <text x="320" y="36" fill="#515155" font-size="10">Room DB</text>
+    <text x="140" y="36" fill="#F5F5F7">Tournament Engine &amp; Sync</text>
+    <text x="320" y="36" fill="#515155" font-size="10">Supabase</text>
 
     <!-- Shipping Philosophy -->
     <text x="0" y="62" fill="#86868B">METHODOLOGY</text>
-    <text x="140" y="62" fill="#F5F5F7">Deliberate &amp; Minimal</text>
-    <text x="320" y="62" fill="#515155" font-size="10">Clean Git</text>
+    <text x="140" y="62" fill="#F5F5F7">Mobile-First Arch</text>
+    <text x="320" y="62" fill="#515155" font-size="10">Compose UI</text>
   </g>
 
   <!-- Bottom cadence indicator -->
   <g transform="translate(20, 162)">
     <circle cx="4" cy="-3" r="3" fill="#2F80ED" />
-    <text x="14" y="0" fill="#86868B" font-family="'Geist Mono', monospace" font-size="9">COMMITS: SYSTEMATIC &amp; INCREMENTAL</text>
+    <text x="14" y="0" fill="#86868B" font-family="'Geist Mono', monospace" font-size="9">CADENCE: SYSTEMATIC &amp; INCREMENTAL COMMITS</text>
     <text x="380" y="0" text-anchor="end" fill="#3E3E46" font-family="'Geist Mono', monospace" font-size="9">BUILD: 200 OK</text>
   </g>
 </svg>

@@ -6,41 +6,41 @@
     <text x="0" y="24" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="15" font-weight="600">Core Language Distribution</text>
   </g>
 
-  <!-- Progress bar composite -->
+  <!-- Progress bar composite: total width 380 -->
   <g transform="translate(20, 68)">
     <!-- Background track -->
     <rect x="0" y="0" width="380" height="8" rx="4" fill="#1A1A22" />
-    <!-- Kotlin segment (Blue) -->
-    <rect x="0" y="0" width="136" height="8" rx="4" fill="#2F80ED" />
-    <!-- Python segment (Teal/Cyan) -->
-    <rect x="139" y="0" width="106" height="8" rx="0" fill="#3B82F6" />
-    <!-- JS/Web segment (Cobalt light) -->
-    <rect x="248" y="0" width="80" height="8" rx="0" fill="#60A5FA" />
-    <!-- C++ segment (Muted) -->
-    <rect x="331" y="0" width="49" height="8" rx="4" fill="#515155" />
+    <!-- Kotlin segment (Blue) ~69% (262px) -->
+    <rect x="0" y="0" width="262" height="8" rx="4" fill="#2F80ED" />
+    <!-- TypeScript segment (Cyan) ~11.5% (44px) -->
+    <rect x="264" y="0" width="44" height="8" rx="0" fill="#38BDF8" />
+    <!-- PostgreSQL / SQL segment (Indigo) ~6.1% (23px) -->
+    <rect x="310" y="0" width="23" height="8" rx="0" fill="#818CF8" />
+    <!-- Web & Python segment (Muted Slate) ~13.4% (45px) -->
+    <rect x="335" y="0" width="45" height="8" rx="4" fill="#515155" />
   </g>
 
   <!-- Legend 2x2 grid -->
   <g transform="translate(20, 102)" font-family="'Geist Mono', monospace" font-size="11">
     <!-- Kotlin -->
     <circle cx="4" cy="5" r="4" fill="#2F80ED" />
-    <text x="16" y="9" fill="#F5F5F7">Kotlin <tspan fill="#86868B">36% (Annota Native)</tspan></text>
+    <text x="16" y="9" fill="#F5F5F7">Kotlin <tspan fill="#86868B">69.0% (Annota · BracketX)</tspan></text>
 
-    <!-- Python -->
-    <circle cx="214" cy="5" r="4" fill="#3B82F6" />
-    <text x="226" y="9" fill="#F5F5F7">Python <tspan fill="#86868B">28% (MinimalPlayer)</tspan></text>
+    <!-- TypeScript -->
+    <circle cx="214" cy="5" r="4" fill="#38BDF8" />
+    <text x="226" y="9" fill="#F5F5F7">TypeScript <tspan fill="#86868B">11.5% (Web Portal)</tspan></text>
 
-    <!-- JavaScript -->
-    <circle cx="4" cy="31" r="4" fill="#60A5FA" />
-    <text x="16" y="35" fill="#F5F5F7">JavaScript <tspan fill="#86868B">21% (Web Systems)</tspan></text>
+    <!-- PostgreSQL / SQL -->
+    <circle cx="4" cy="31" r="4" fill="#818CF8" />
+    <text x="16" y="35" fill="#F5F5F7">PostgreSQL <tspan fill="#86868B">6.1% (RLS &amp; Schema)</tspan></text>
 
-    <!-- C++ -->
+    <!-- Web & Python -->
     <circle cx="214" cy="31" r="4" fill="#515155" />
-    <text x="226" y="35" fill="#F5F5F7">C++ <tspan fill="#86868B">15% (Algorithms)</tspan></text>
+    <text x="226" y="35" fill="#F5F5F7">Web &amp; Python <tspan fill="#86868B">13.4% (UI &amp; Scripts)</tspan></text>
   </g>
 
   <!-- Bottom timestamp / source -->
   <g transform="translate(20, 162)">
-    <text x="0" y="0" fill="#3E3E46" font-family="'Geist Mono', monospace" font-size="9">METRIC::STACKBYROY_SRC_ANALYSIS</text>
+    <text x="0" y="0" fill="#3E3E46" font-family="'Geist Mono', monospace" font-size="9">METRIC::GITHUB_SRC_ANALYSIS · 8 PUBLIC REPOS</text>
   </g>
 </svg>
