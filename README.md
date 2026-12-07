@@ -277,7 +277,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Workflows &amp; CI</kbd>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/linux.svg" width="44" height="44" alt="Linux" /><br/>
+      <img src="./assets/icons/animated/linux.svg" width="52" height="52" alt="Linux" /><br/>
       <sub><b>Linux</b></sub><br/>
       <kbd>Environment / CLI</kbd>
     </td>
