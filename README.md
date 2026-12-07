@@ -188,7 +188,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Desktop / Scripts</kbd>
     </td>
     <td align="center" width="20%">
-      <img src="./assets/icons/animated/cpp.svg" width="44" height="44" alt="C++" /><br/>
+      <img src="./assets/icons/animated/cpp.svg" width="52" height="52" alt="C++" /><br/>
       <sub><b>C++</b></sub><br/>
       <kbd>Systems / DSA</kbd>
     </td>
