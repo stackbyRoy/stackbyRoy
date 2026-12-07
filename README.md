@@ -183,7 +183,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Web Portal</kbd>
     </td>
     <td align="center" width="20%">
-      <img src="./assets/icons/animated/python.svg" width="44" height="44" alt="Python" /><br/>
+      <img src="./assets/icons/animated/python.svg" width="52" height="52" alt="Python" /><br/>
       <sub><b>Python</b></sub><br/>
       <kbd>Desktop / Scripts</kbd>
     </td>
