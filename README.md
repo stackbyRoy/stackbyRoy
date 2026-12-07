@@ -206,7 +206,7 @@ Official technology logos framed inside dark animated matchday crests across eve
 <table width="100%" align="center">
   <tr>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/compose.svg" width="44" height="44" alt="Jetpack Compose" /><br/>
+      <img src="./assets/icons/animated/compose.svg" width="52" height="52" alt="Jetpack Compose" /><br/>
       <sub><b>Compose</b></sub><br/>
       <kbd>Declarative Android</kbd>
     </td>
