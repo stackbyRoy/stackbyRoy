@@ -24,10 +24,11 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 
 
@@ -38,16 +39,20 @@ import urllib.request
 DEFAULT_TELEMETRY = {
     "username": "stackbyRoy",
     "window_label": "DEC '25 – DEC '26",
-    "total_contributions": 83,
-    "active_days": 15,
-    "peak_day": {"date": "2026-12-07", "count": 35, "label": "DEC 07"},
-    "top_month": {"label": "DEC '26", "count": 36},
+    "total_contributions": 193,
+    "active_days": 16,
+    "peak_day": {"date": "2026-12-08", "count": 110, "label": "DEC 08"},
+    "top_month": {"label": "DEC '26", "count": 146},
     "total_weeks": 53,
     "public_repos": 8,
     "original_repos": 7,
     "total_bytes": 1390794,
     "active_repos_label": "BracketX · ArrowJam",
-    "last_match_label": "Dec 07, 2026",
+    "last_match_label": "Dec 08, 2026",
+    "current_streak": {"days": 2, "start": "DEC 07", "end": "DEC 08, 2026"},
+    "longest_streak": {"days": 2, "start": "DEC 07", "end": "DEC 08, 2026"},
+    "last_calendar_year": {"year": 2025, "count": 0},
+    "current_calendar_year": {"year": 2026, "count": 193},
     "languages": [
         {
             "name": "Kotlin",
@@ -98,12 +103,12 @@ DEFAULT_TELEMETRY = {
         ("2026-09", "S", 27),
         ("2026-10", "O", 0),
         ("2026-11", "N", 5),
-        ("2026-12", "D'26", 36),
+        ("2026-12", "D'26", 146),
     ],
     "weekday_totals": [
         ("SUN", 2),
         ("MON", 44),
-        ("TUE", 15),
+        ("TUE", 125),
         ("WED", 5),
         ("THU", 9),
         ("FRI", 4),
@@ -125,6 +130,7 @@ DEFAULT_TELEMETRY = {
         {"date": "2026-11-24", "week": 50, "row": 2, "level": 2, "count": 2},
         {"date": "2026-12-02", "week": 51, "row": 3, "level": 1, "count": 1},
         {"date": "2026-12-07", "week": 52, "row": 1, "level": 4, "count": 35},
+        {"date": "2026-12-08", "week": 52, "row": 2, "level": 4, "count": 110},
     ],
 }
 
@@ -156,134 +162,197 @@ def _largest_remainder_pcts(items: list[tuple[str, int]]) -> dict[str, float]:
     return {k: floored[k] / 10.0 for k, _ in items}
 
 
-def fetch_live_telemetry(username: str = "stackbyRoy") -> dict:
-    """Fetch live public repo languages and contribution graph data from GitHub."""
-    data = json.loads(json.dumps(DEFAULT_TELEMETRY))
-    repos = json.loads(_http_get(f"https://api.github.com/users/{username}/repos?per_page=100&sort=pushed"))
-
-    non_fork_repos = [r for r in repos if not r.get("fork")]
-    lang_bytes: dict[str, int] = defaultdict(int)
-    lang_repos: dict[str, list[str]] = defaultdict(list)
-
-    for repo in non_fork_repos:
-        r_langs = json.loads(_http_get(repo["languages_url"]))
-        for lang, b in r_langs.items():
-            lang_bytes[lang] += b
-            if repo["name"] not in lang_repos[lang]:
-                lang_repos[lang].append(repo["name"])
-
-    web_bytes = sum(lang_bytes.get(w, 0) for w in ("HTML", "CSS", "JavaScript"))
-    grouped_bytes: dict[str, int] = {}
-    for lang, b in lang_bytes.items():
-        if lang in ("HTML", "CSS", "JavaScript"):
-            continue
-        grouped_bytes[lang] = b
-    if web_bytes > 0:
-        grouped_bytes["Web (HTML/CSS/JS)"] = web_bytes
-
-    sorted_groups = sorted(grouped_bytes.items(), key=lambda x: -x[1])[:5]
-    other_bytes = sum(b for _, b in sorted(grouped_bytes.items(), key=lambda x: -x[1])[5:])
-    if other_bytes > 0:
-        sorted_groups[-1] = (sorted_groups[-1][0], sorted_groups[-1][1] + other_bytes)
-
-    total_b = sum(b for _, b in sorted_groups)
-    pct_map = _largest_remainder_pcts(sorted_groups)
-    palette_map = {
-        "Kotlin": "#2F80ED",
-        "TypeScript": "#38BDF8",
-        "Web (HTML/CSS/JS)": "#10B981",
-        "PLpgSQL": "#818CF8",
-        "Python": "#F59E0B",
-        "C++": "#EC4899",
-    }
-    note_overrides = {
-        "Kotlin": " · ".join(lang_repos.get("Kotlin", ["Android"])[:3]),
-        "TypeScript": " · ".join(lang_repos.get("TypeScript", ["Web"])[:2]),
-        "Web (HTML/CSS/JS)": "Portfolio · Web UI",
-        "PLpgSQL": "Supabase RLS & Schema",
-        "Python": "MinimalPlayer · Tooling",
-    }
-
-    data["public_repos"] = len(repos)
-    data["original_repos"] = len(non_fork_repos)
-    data["total_bytes"] = sum(lang_bytes.values())
-    data["languages"] = [
-        {
-            "name": name,
-            "bytes": b,
-            "pct": pct_map[name],
-            "color": palette_map.get(name, "#64748B"),
-            "note": note_overrides.get(name, "Source"),
-        }
-        for name, b in sorted_groups
-    ]
-
-    # Active recently pushed non-fork repos (excluding profile repo itself)
-    recent = [
-        r["name"]
-        for r in sorted(non_fork_repos, key=lambda x: x.get("pushed_at", ""), reverse=True)
-        if r["name"].lower() not in (username.lower(), f"{username.lower()}.github.io")
-    ]
-    if recent:
-        data["active_repos_label"] = " · ".join(recent[:2])
-
-    # Parse public contribution graph HTML
-    html = _http_get(f"https://github.com/users/{username}/contributions")
+def _parse_contrib_html(html: str) -> list[tuple[str, int, int]]:
+    """Extract (YYYY-MM-DD, level, count) rows from GitHub contributions HTML."""
     tips = dict(re.findall(r'for="(contribution-day-component-[^"]+)"[^>]*>([^<]+)<', html))
-    td_blocks = re.findall(r"<td\b([^>]*)>", html)
-    parsed_days = []
-    for b in td_blocks:
-        dm = re.search(r'data-date="(\d{4}-\d{2}-\d{2})"', b)
-        lm = re.search(r'data-level="(\d)"', b)
-        im = re.search(r'id="([^"]+)"', b)
+    parsed: list[tuple[str, int, int]] = []
+    for attrs in re.findall(r"<td\b([^>]*)>", html):
+        dm = re.search(r'data-date="(\d{4}-\d{2}-\d{2})"', attrs)
+        lm = re.search(r'data-level="(\d)"', attrs)
+        im = re.search(r'id="([^"]+)"', attrs)
         if dm and lm:
-            date = dm.group(1)
-            level = int(lm.group(1))
-            cid = im.group(1) if im else ""
-            tip = tips.get(cid, "")
+            tip = tips.get(im.group(1) if im else "", "")
             cm = re.match(r"(\d+)\s+contribution", tip.strip())
             count = int(cm.group(1)) if cm else 0
-            parsed_days.append((date, level, count))
+            parsed.append((dm.group(1), int(lm.group(1)), count))
+    return parsed
 
-    if parsed_days:
-        parsed_days.sort(key=lambda x: x[0])
-        start_dt = datetime.strptime(parsed_days[0][0], "%Y-%m-%d")
-        end_dt = datetime.strptime(parsed_days[-1][0], "%Y-%m-%d")
-        data["window_label"] = (
-            f"{start_dt.strftime('%b %y').upper()} – {end_dt.strftime('%b %y').upper()}"
-        )
-        data["total_weeks"] = ((end_dt - start_dt).days // 7) + 1
+
+def _fmt_span(start_s: str, end_s: str) -> tuple[str, str]:
+    if not start_s or not end_s:
+        return ("-", "-")
+    sd = datetime.strptime(start_s, "%Y-%m-%d")
+    ed = datetime.strptime(end_s, "%Y-%m-%d")
+    return (sd.strftime("%b %d").upper(), ed.strftime("%b %d, %Y").upper())
+
+
+def fetch_live_telemetry(username: str = "stackbyRoy") -> dict:
+    """Fetch live public repo languages, multi-year contributions, and streaks from GitHub."""
+    data = json.loads(json.dumps(DEFAULT_TELEMETRY))
+    data["username"] = username
+    created_year = datetime.now(timezone.utc).year - 1
+
+    try:
+        user_info = json.loads(_http_get(f"https://api.github.com/users/{username}"))
+        created_year = int(user_info.get("created_at", f"{created_year}-01-01")[:4])
+
+        repos = json.loads(_http_get(f"https://api.github.com/users/{username}/repos?per_page=100&sort=pushed"))
+        non_fork_repos = [r for r in repos if not r.get("fork")]
+        lang_bytes: dict[str, int] = defaultdict(int)
+        lang_repos: dict[str, list[str]] = defaultdict(list)
+
+        for repo in non_fork_repos:
+            r_langs = json.loads(_http_get(repo["languages_url"]))
+            for lang, b in r_langs.items():
+                lang_bytes[lang] += b
+                if repo["name"] not in lang_repos[lang]:
+                    lang_repos[lang].append(repo["name"])
+
+        web_bytes = sum(lang_bytes.get(w, 0) for w in ("HTML", "CSS", "JavaScript"))
+        grouped_bytes: dict[str, int] = {}
+        for lang, b in lang_bytes.items():
+            if lang in ("HTML", "CSS", "JavaScript"):
+                continue
+            grouped_bytes[lang] = b
+        if web_bytes > 0:
+            grouped_bytes["Web (HTML/CSS/JS)"] = web_bytes
+
+        sorted_groups = sorted(grouped_bytes.items(), key=lambda x: -x[1])[:5]
+        other_bytes = sum(b for _, b in sorted(grouped_bytes.items(), key=lambda x: -x[1])[5:])
+        if other_bytes > 0 and sorted_groups:
+            sorted_groups[-1] = (sorted_groups[-1][0], sorted_groups[-1][1] + other_bytes)
+
+        if sorted_groups:
+            pct_map = _largest_remainder_pcts(sorted_groups)
+            palette_map = {
+                "Kotlin": "#2F80ED",
+                "TypeScript": "#38BDF8",
+                "Web (HTML/CSS/JS)": "#10B981",
+                "PLpgSQL": "#818CF8",
+                "Python": "#F59E0B",
+                "C++": "#EC4899",
+            }
+            note_overrides = {
+                "Kotlin": " · ".join(lang_repos.get("Kotlin", ["Android"])[:3]),
+                "TypeScript": " · ".join(lang_repos.get("TypeScript", ["Web"])[:2]),
+                "Web (HTML/CSS/JS)": "Portfolio · Web UI",
+                "PLpgSQL": "Supabase RLS & Schema",
+                "Python": "MinimalPlayer · Tooling",
+            }
+            data["public_repos"] = len(repos)
+            data["original_repos"] = len(non_fork_repos)
+            data["total_bytes"] = sum(lang_bytes.values())
+            data["languages"] = [
+                {
+                    "name": name,
+                    "bytes": b,
+                    "pct": pct_map[name],
+                    "color": palette_map.get(name, "#64748B"),
+                    "note": note_overrides.get(name, "Source"),
+                }
+                for name, b in sorted_groups
+            ]
+
+        recent = [
+            r["name"]
+            for r in sorted(non_fork_repos, key=lambda x: x.get("pushed_at", ""), reverse=True)
+            if r["name"].lower() not in (username.lower(), f"{username.lower()}.github.io")
+        ]
+        if recent:
+            data["active_repos_label"] = " · ".join(recent[:2])
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+        print(f"Warning: GitHub REST API unavailable ({exc}); keeping cached language/repo snapshot.")
+
+    # Fetch explicit calendar years so prior year, current year, streaks, and fresh today counts are exact
+    today_utc = datetime.now(timezone.utc).date()
+    end_cap = today_utc + timedelta(days=1)
+    first_year = min(created_year, today_utc.year - 1)
+    all_days: dict[str, tuple[int, int]] = {}
+    for year in range(first_year, end_cap.year + 1):
+        yr_html = _http_get(f"https://github.com/users/{username}/contributions?from={year}-01-01&to={year}-12-31")
+        for d_str, lvl, cnt in _parse_contrib_html(yr_html):
+            all_days[d_str] = (lvl, cnt)
+
+    if all_days:
+        prev_year = today_utc.year - 1
+        cur_year = today_utc.year
+        prev_year_total = sum(cnt for d, (_, cnt) in all_days.items() if d.startswith(f"{prev_year}-"))
+        cur_year_total = sum(cnt for d, (_, cnt) in all_days.items() if d.startswith(f"{cur_year}-"))
+        data["last_calendar_year"] = {"year": prev_year, "count": prev_year_total}
+        data["current_calendar_year"] = {"year": cur_year, "count": cur_year_total}
+
+        # Determine upper active date boundary (handles UTC vs IST+05:30 cleanly)
+        active_all = sorted(d for d, (_, cnt) in all_days.items() if cnt > 0)
+        latest_active_str = active_all[-1] if active_all else today_utc.strftime("%Y-%m-%d")
+        upper_bound_str = max(today_utc.strftime("%Y-%m-%d"), latest_active_str)
+        sorted_all = sorted(d for d in all_days if d <= upper_bound_str)
+
+        # Longest streak across full history
+        best_len, best_start, best_end = 0, "", ""
+        run_len, run_start = 0, ""
+        for d in sorted_all:
+            if all_days[d][1] > 0:
+                if run_len == 0:
+                    run_start = d
+                run_len += 1
+                if run_len >= best_len:
+                    best_len, best_start, best_end = run_len, run_start, d
+            else:
+                run_len = 0
+
+        # Current streak (anchored at latest active day if within 1 day of upper_bound_str)
+        anchor_idx = len(sorted_all) - 1
+        if anchor_idx >= 0 and all_days[sorted_all[anchor_idx]][1] == 0 and anchor_idx - 1 >= 0:
+            if all_days[sorted_all[anchor_idx - 1]][1] > 0:
+                anchor_idx -= 1
+        cur_len, cur_start, cur_end = 0, "", ""
+        if anchor_idx >= 0 and all_days[sorted_all[anchor_idx]][1] > 0:
+            cur_end = sorted_all[anchor_idx]
+            idx = anchor_idx
+            while idx >= 0 and all_days[sorted_all[idx]][1] > 0:
+                cur_len += 1
+                cur_start = sorted_all[idx]
+                idx -= 1
+
+        cs_start, cs_end = _fmt_span(cur_start, cur_end)
+        ls_start, ls_end = _fmt_span(best_start, best_end)
+        data["current_streak"] = {"days": cur_len, "start": cs_start, "end": cs_end}
+        data["longest_streak"] = {"days": best_len, "start": ls_start, "end": ls_end}
+
+        # Build 53-week rolling pitch window ending on upper_bound_str's week
+        end_dt = datetime.strptime(upper_bound_str, "%Y-%m-%d").date()
+        days_since_sun = (end_dt.weekday() + 1) % 7
+        end_sunday = end_dt - timedelta(days=days_since_sun)
+        start_dt = end_sunday - timedelta(days=52 * 7)
+
+        data["window_label"] = f"{start_dt.strftime('%b %y').upper()} – {end_dt.strftime('%b %y').upper()}"
+        data["total_weeks"] = 53
 
         monthly: dict[str, int] = defaultdict(int)
         wd_totals = [0] * 7
         active_cells = []
-        peak = {"date": parsed_days[0][0], "count": 0, "label": "-"}
+        peak = {"date": start_dt.strftime("%Y-%m-%d"), "count": 0, "label": "-"}
+        rolling_total = 0
 
-        for date, level, count in parsed_days:
-            dt = datetime.strptime(date, "%Y-%m-%d")
-            delta = (dt - start_dt).days
+        cur_d = start_dt
+        while cur_d <= end_dt:
+            d_str = cur_d.strftime("%Y-%m-%d")
+            lvl, cnt = all_days.get(d_str, (0, 0))
+            delta = (cur_d - start_dt).days
             week = delta // 7
-            row = delta % 7  # 0=Sun..6=Sat when start is Sunday
-            monthly[date[:7]] += count
-            wd_totals[row] += count
-            if count > 0 or level > 0:
+            row = delta % 7
+            monthly[d_str[:7]] += cnt
+            wd_totals[row] += cnt
+            rolling_total += cnt
+            if cnt > 0 or lvl > 0:
                 active_cells.append(
-                    {
-                        "date": date,
-                        "week": week,
-                        "row": row,
-                        "level": level,
-                        "count": count,
-                    }
+                    {"date": d_str, "week": week, "row": row, "level": lvl, "count": cnt}
                 )
-            if count >= peak["count"]:
-                peak = {
-                    "date": date,
-                    "count": count,
-                    "label": dt.strftime("%b %d").upper(),
-                }
+            if cnt >= peak["count"]:
+                peak = {"date": d_str, "count": cnt, "label": cur_d.strftime("%b %d").upper()}
+            cur_d += timedelta(days=1)
 
-        data["total_contributions"] = sum(c for _, _, c in parsed_days)
+        data["total_contributions"] = rolling_total
         data["active_days"] = len(active_cells)
         data["active_cells"] = active_cells
         data["peak_day"] = peak
@@ -299,7 +368,11 @@ def fetch_live_telemetry(username: str = "stackbyRoy") -> dict:
         top_m = ("-", 0)
         for ym in sorted_months:
             mdt = datetime.strptime(ym + "-01", "%Y-%m-%d")
-            lbl = mdt.strftime("%b'%y")[0] + "'" + mdt.strftime("%y") if ym in (sorted_months[0], sorted_months[-1]) else mdt.strftime("%b")[0]
+            lbl = (
+                f"{mdt.strftime('%b')[0]}'{mdt.strftime('%y')}"
+                if ym in (sorted_months[0], sorted_months[-1])
+                else mdt.strftime("%b")[0]
+            )
             val = monthly[ym]
             m_series.append((ym, lbl.upper(), val))
             if val >= top_m[1]:
@@ -781,8 +854,8 @@ def generate_pitch_heatmap_svg(telemetry: dict) -> str:
 
   <!-- Header -->
   <g transform="translate(34, 28)">
-    <text x="0" y="0" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="10" font-weight="600" letter-spacing="1.2">OPTICS // PITCH CONTRIBUTION HEATMAP</text>
-    <text x="0" y="21" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="16" font-weight="700">Season Activity &amp; Tactical Zone Intensity</text>
+    <text x="0" y="0" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="10" font-weight="600" letter-spacing="1.2">OPTICS // TACTICAL PITCH HIT MAP</text>
+    <text x="0" y="21" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="16" font-weight="700">53-Week Activity Hit Map &amp; Zone Intensity</text>
   </g>
 
   <g transform="translate(620, 22)">
@@ -863,8 +936,8 @@ def generate_pitch_heatmap_svg(telemetry: dict) -> str:
     <text x="668" y="94" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="1">MATCH REPORT</text>
 
     <text x="668" y="121" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="22" font-weight="700">{total_contribs}</text>
-    <text x="708" y="116" fill="#8E96A4" font-family="'Geist Mono', monospace" font-size="8.5">TOTAL PUBLIC</text>
-    <text x="708" y="127" fill="#525866" font-family="'Geist Mono', monospace" font-size="8">CONTRIBUTIONS</text>
+    <text x="722" y="116" fill="#8E96A4" font-family="'Geist Mono', monospace" font-size="8.5">TOTAL PUBLIC</text>
+    <text x="722" y="127" fill="#525866" font-family="'Geist Mono', monospace" font-size="8">CONTRIBUTIONS</text>
 
     <text x="668" y="152" fill="#38BDF8" font-family="'Geist', 'Inter', sans-serif" font-size="16" font-weight="700">{active_days}</text>
     <text x="668" y="164" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8">MATCHDAYS</text>
@@ -895,6 +968,139 @@ def generate_pitch_heatmap_svg(telemetry: dict) -> str:
       <circle cx="216" cy="5" r="4.5" fill="#EF4444" />
       <text x="225" y="8" fill="#FDE047" font-weight="600">PEAK</text>
     </g>
+  </g>
+</svg>"""
+
+
+# ---------------------------------------------------------------------------
+# Activity 01B: Football Streak, Longest Streak & Last Calendar Year Board
+# ---------------------------------------------------------------------------
+def generate_streak_card_svg(telemetry: dict) -> str:
+    cur = telemetry.get("current_streak", {"days": 0, "start": "-", "end": "-"})
+    best = telemetry.get("longest_streak", {"days": 0, "start": "-", "end": "-"})
+    last_yr = telemetry.get("last_calendar_year", {"year": 2025, "count": 0})
+    cur_yr = telemetry.get("current_calendar_year", {"year": 2026, "count": 0})
+    active_days = telemetry.get("active_days", 0)
+    username = telemetry.get("username", "stackbyRoy")
+
+    cur_days = cur.get("days", 0)
+    best_days = best.get("days", 0)
+    cur_span = f'{cur["start"]} – {cur["end"]}' if cur_days > 0 else "AWAITING KICKOFF"
+    best_span = f'{best["start"]} – {best["end"]}' if best_days > 0 else "NO RECORD YET"
+    cur_badge = "IN PLAY" if cur_days > 0 else "IDLE"
+    cur_badge_col = "#10B981" if cur_days > 0 else "#64748B"
+
+    last_cnt = last_yr.get("count", 0)
+    cur_cnt = cur_yr.get("count", 0)
+    max_yr = max(last_cnt, cur_cnt, 1)
+    last_bar_w = max((last_cnt / max_yr) * 154.0, 4.0) if last_cnt > 0 else 4.0
+    cur_bar_w = max((cur_cnt / max_yr) * 154.0, 4.0) if cur_cnt > 0 else 4.0
+
+    cur_unit = "MATCHDAY" if cur_days == 1 else "MATCHDAYS"
+    best_unit = "MATCHDAY" if best_days == 1 else "MATCHDAYS"
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 198" width="100%" height="198" fill="none">
+  <defs>
+    <linearGradient id="streakBg" x1="0" y1="0" x2="880" y2="198" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E1117" />
+      <stop offset="100%" stop-color="#0A0C11" />
+    </linearGradient>
+    <linearGradient id="streakSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="streakClip">
+      <rect x="1" y="1" width="878" height="196" rx="10" />
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="196" rx="10" fill="url(#streakBg)" stroke="#222630" stroke-width="1.2" />
+
+  <g clip-path="url(#streakClip)">
+    <rect x="-180" y="0" width="180" height="198" fill="url(#streakSheen)">
+      <animate attributeName="x" values="-180;920" dur="6.5s" repeatCount="indefinite" />
+    </rect>
+  </g>
+
+  <!-- Header -->
+  <g transform="translate(28, 25)">
+    <text x="0" y="0" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="1.1">MATCHDAY HONOURS // LIVE STREAKS &amp; SEASON LEDGER</text>
+    <rect x="658" y="-12" width="166" height="20" rx="4" fill="#11151E" stroke="#222834" stroke-width="1" />
+    <circle cx="670" cy="-2" r="2.8" fill="#10B981">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <text x="679" y="1.5" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600">AUTO-SYNCED · LIVE</text>
+  </g>
+
+  <!-- Column 1: Unbeaten Run (Current Streak) -->
+  <g transform="translate(28, 44)">
+    <rect x="0" y="0" width="262" height="114" rx="8" fill="#11151E" stroke="#222834" stroke-width="1" />
+    <text x="16" y="22" fill="#10B981" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.9">UNBEATEN RUN</text>
+    <rect x="192" y="10" width="54" height="16" rx="3" fill="{cur_badge_col}" fill-opacity="0.14" stroke="{cur_badge_col}" stroke-width="0.8" />
+    <text x="219" y="21" text-anchor="middle" fill="{cur_badge_col}" font-family="'Geist Mono', monospace" font-size="8" font-weight="600">{cur_badge}</text>
+
+    <!-- Animated Pitch Ring Indicator -->
+    <circle cx="38" cy="60" r="18" stroke="#1E293B" stroke-width="3.2" />
+    <circle cx="38" cy="60" r="18" stroke="#10B981" stroke-width="3.2" stroke-dasharray="113" stroke-dashoffset="24" stroke-linecap="round" transform="rotate(-90 38 60)">
+      <animate attributeName="stroke-opacity" values="0.65;1;0.65" dur="2.8s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="38" cy="60" r="4" fill="#10B981">
+      <animate attributeName="r" values="3.5;5.5;3.5" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+
+    <text x="70" y="61" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="27" font-weight="700">{cur_days} <tspan font-size="11" fill="#94A3B8" font-family="'Geist Mono', monospace">{cur_unit}</tspan></text>
+    <text x="70" y="79" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">CURRENT STREAK</text>
+    <text x="16" y="101" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5">{cur_span}</text>
+  </g>
+
+  <!-- Column 2: Record Win Streak (Longest Streak) -->
+  <g transform="translate(309, 44)">
+    <rect x="0" y="0" width="262" height="114" rx="8" fill="#11151E" stroke="#222834" stroke-width="1" />
+    <text x="16" y="22" fill="#F59E0B" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.9">RECORD WIN STREAK</text>
+    <text x="246" y="22" text-anchor="end" fill="#525866" font-family="'Geist Mono', monospace" font-size="8.5">ALL-TIME</text>
+
+    <!-- Animated Trophy Crest Ring -->
+    <circle cx="38" cy="60" r="18" stroke="#1E293B" stroke-width="3.2" />
+    <circle cx="38" cy="60" r="18" stroke="#F59E0B" stroke-width="3.2" stroke-dasharray="113" stroke-dashoffset="14" stroke-linecap="round" transform="rotate(-90 38 60)">
+      <animate attributeName="stroke-opacity" values="0.7;1;0.7" dur="3.1s" repeatCount="indefinite" />
+    </circle>
+    <path d="M 33 54 H 43 V 59 C 43 62 40.5 64 38 64 C 35.5 64 33 62 33 59 Z" fill="#F59E0B" fill-opacity="0.28" stroke="#F59E0B" stroke-width="1.2" />
+    <line x1="38" y1="64" x2="38" y2="67.5" stroke="#F59E0B" stroke-width="1.2" />
+    <line x1="35" y1="67.5" x2="41" y2="67.5" stroke="#F59E0B" stroke-width="1.2" />
+
+    <text x="70" y="61" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="27" font-weight="700">{best_days} <tspan font-size="11" fill="#94A3B8" font-family="'Geist Mono', monospace">{best_unit}</tspan></text>
+    <text x="70" y="79" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">LONGEST STREAK</text>
+    <text x="16" y="101" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5">{best_span}</text>
+  </g>
+
+  <!-- Column 3: Prior Season Haul (Last Calendar Year Contribution) -->
+  <g transform="translate(590, 44)">
+    <rect x="0" y="0" width="262" height="114" rx="8" fill="#11151E" stroke="#222834" stroke-width="1" />
+    <text x="16" y="22" fill="#38BDF8" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.9">PRIOR SEASON HAUL</text>
+    <text x="246" y="22" text-anchor="end" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">CALENDAR {last_yr["year"]}</text>
+
+    <text x="16" y="56" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="27" font-weight="700">{last_cnt}</text>
+    <text x="16" y="71" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">LAST CALENDAR YEAR ({last_yr["year"]})</text>
+
+    <!-- Season Comparison Mini Bars -->
+    <text x="16" y="88" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8">{last_yr["year"]}</text>
+    <rect x="52" y="81.5" width="154" height="5.5" rx="2.7" fill="#181E2A" />
+    <rect x="52" y="81.5" width="{last_bar_w:.1f}" height="5.5" rx="2.7" fill="#38BDF8" />
+    <text x="246" y="87.5" text-anchor="end" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8" font-weight="600">{last_cnt}</text>
+
+    <text x="16" y="102" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="8">{cur_yr["year"]}</text>
+    <rect x="52" y="95.5" width="154" height="5.5" rx="2.7" fill="#181E2A" />
+    <rect x="52" y="95.5" width="{cur_bar_w:.1f}" height="5.5" rx="2.7" fill="#2F80ED">
+      <animate attributeName="fill-opacity" values="0.85;1;0.85" dur="2.8s" repeatCount="indefinite" />
+    </rect>
+    <text x="246" y="101.5" text-anchor="end" fill="#38BDF8" font-family="'Geist Mono', monospace" font-size="8" font-weight="600">{cur_cnt}</text>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(28, 180)" font-family="'Geist Mono', monospace" font-size="8.5">
+    <text x="0" y="0" fill="#525866">SQUAD: @{username} · <tspan fill="#94A3B8">{active_days} ACTIVE MATCHDAYS</tspan> · {cur_yr["year"]} SEASON: <tspan fill="#CBD5E1">{cur_cnt} CONTRIBUTIONS</tspan></text>
+    <text x="824" y="0" text-anchor="end" fill="#525866">LIVE GITHUB TELEMETRY</text>
   </g>
 </svg>"""
 
@@ -1375,14 +1581,16 @@ def main() -> None:
             f.write(generate_project_card_svg(num, name, cat, desc, tags, is_flagship=flagship))
     print("Generated 4 animated project cards.")
 
-    # 4. Pitch Heatmap & Telemetry Cards
+    # 4. Pitch Heatmap, Streak Honors, Language Share & Match Form Cards
     with open("assets/activity/heatmap.svg", "w", encoding="utf-8") as f:
         f.write(generate_pitch_heatmap_svg(telemetry))
+    with open("assets/activity/streak.svg", "w", encoding="utf-8") as f:
+        f.write(generate_streak_card_svg(telemetry))
     with open("assets/activity/languages.svg", "w", encoding="utf-8") as f:
         f.write(generate_languages_card_svg(telemetry))
     with open("assets/activity/cadence.svg", "w", encoding="utf-8") as f:
         f.write(generate_activity_card_svg(telemetry))
-    print("Generated pitch heatmap, language share, and match form SVGs.")
+    print("Generated pitch hit map, streak honours, language share, and match form SVGs.")
 
 
 if __name__ == "__main__":
