@@ -221,7 +221,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Semantic Structure</kbd>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/css.svg" width="44" height="44" alt="CSS3" /><br/>
+      <img src="./assets/icons/animated/css.svg" width="52" height="52" alt="CSS3" /><br/>
       <sub><b>CSS3</b></sub><br/>
       <kbd>Design Tokens</kbd>
     </td>
