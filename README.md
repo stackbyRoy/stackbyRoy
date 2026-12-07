@@ -211,7 +211,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Declarative Android</kbd>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/react.svg" width="44" height="44" alt="React" /><br/>
+      <img src="./assets/icons/animated/react.svg" width="52" height="52" alt="React" /><br/>
       <sub><b>React</b></sub><br/>
       <kbd>Component Systems</kbd>
     </td>
