@@ -24,19 +24,19 @@
   <!-- Possession Split Track -->
   <rect x="22" y="68" width="386" height="10" rx="5" fill="#181E29" />
   <g clip-path="url(#possClip)">
-    <rect x="22.0" y="68" width="241.9" height="10" rx="3" fill="#2F80ED">
+    <rect x="22.0" y="68" width="247.2" height="10" rx="3" fill="#2F80ED">
       <animate attributeName="fill-opacity" values="0.92;1;0.92" dur="3.4s" begin="0.00s" repeatCount="indefinite" />
     </rect>
-    <rect x="265.9" y="68" width="59.3" height="10" fill="#38BDF8">
+    <rect x="271.2" y="68" width="57.1" height="10" fill="#38BDF8">
       <animate attributeName="fill-opacity" values="0.92;1;0.92" dur="3.4s" begin="0.25s" repeatCount="indefinite" />
     </rect>
-    <rect x="327.3" y="68" width="40.4" height="10" fill="#10B981">
+    <rect x="330.3" y="68" width="38.6" height="10" fill="#10B981">
       <animate attributeName="fill-opacity" values="0.92;1;0.92" dur="3.4s" begin="0.50s" repeatCount="indefinite" />
     </rect>
-    <rect x="369.7" y="68" width="21.5" height="10" fill="#818CF8">
+    <rect x="370.8" y="68" width="20.8" height="10" fill="#818CF8">
       <animate attributeName="fill-opacity" values="0.92;1;0.92" dur="3.4s" begin="0.75s" repeatCount="indefinite" />
     </rect>
-    <rect x="393.3" y="68" width="14.7" height="10" rx="3" fill="#F59E0B">
+    <rect x="393.6" y="68" width="14.4" height="10" rx="3" fill="#F59E0B">
       <animate attributeName="fill-opacity" values="0.92;1;0.92" dur="3.4s" begin="1.00s" repeatCount="indefinite" />
     </rect>
     <rect x="-80" y="68" width="80" height="10" fill="url(#sheenGrad)">
@@ -49,40 +49,40 @@
     <circle cx="4" cy="-3.5" r="3.5" fill="#2F80ED" />
     <text x="15" y="0" fill="#F5F5F7" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">Kotlin</text>
     <rect x="108" y="-7" width="124" height="6" rx="3" fill="#181E2A" />
-    <rect x="108" y="-7" width="79.4" height="6" rx="3" fill="#2F80ED">
+    <rect x="108" y="-7" width="81.1" height="6" rx="3" fill="#2F80ED">
       <animate attributeName="fill-opacity" values="0.88;1;0.88" dur="3.2s" begin="0.00s" repeatCount="indefinite" />
     </rect>
-    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">64.0%</text>
+    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">65.4%</text>
     <text x="386" y="0" text-anchor="end" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">ArrowJam +2</text>
   </g>
   <g transform="translate(22, 126)">
     <circle cx="4" cy="-3.5" r="3.5" fill="#38BDF8" />
     <text x="15" y="0" fill="#F5F5F7" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">TypeScript</text>
     <rect x="108" y="-7" width="124" height="6" rx="3" fill="#181E2A" />
-    <rect x="108" y="-7" width="19.5" height="6" rx="3" fill="#38BDF8">
+    <rect x="108" y="-7" width="18.7" height="6" rx="3" fill="#38BDF8">
       <animate attributeName="fill-opacity" values="0.88;1;0.88" dur="3.2s" begin="0.20s" repeatCount="indefinite" />
     </rect>
-    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">15.7%</text>
+    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">15.1%</text>
     <text x="386" y="0" text-anchor="end" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">BracketX Web</text>
   </g>
   <g transform="translate(22, 150)">
     <circle cx="4" cy="-3.5" r="3.5" fill="#10B981" />
     <text x="15" y="0" fill="#F5F5F7" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">Web Stack</text>
     <rect x="108" y="-7" width="124" height="6" rx="3" fill="#181E2A" />
-    <rect x="108" y="-7" width="13.3" height="6" rx="3" fill="#10B981">
+    <rect x="108" y="-7" width="12.6" height="6" rx="3" fill="#10B981">
       <animate attributeName="fill-opacity" values="0.88;1;0.88" dur="3.2s" begin="0.40s" repeatCount="indefinite" />
     </rect>
-    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">10.7%</text>
+    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">10.2%</text>
     <text x="386" y="0" text-anchor="end" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">Portfolio UI</text>
   </g>
   <g transform="translate(22, 174)">
     <circle cx="4" cy="-3.5" r="3.5" fill="#818CF8" />
     <text x="15" y="0" fill="#F5F5F7" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">PLpgSQL</text>
     <rect x="108" y="-7" width="124" height="6" rx="3" fill="#181E2A" />
-    <rect x="108" y="-7" width="7.1" height="6" rx="3" fill="#818CF8">
+    <rect x="108" y="-7" width="6.8" height="6" rx="3" fill="#818CF8">
       <animate attributeName="fill-opacity" values="0.88;1;0.88" dur="3.2s" begin="0.60s" repeatCount="indefinite" />
     </rect>
-    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">5.7%</text>
+    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">5.5%</text>
     <text x="386" y="0" text-anchor="end" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">Supabase RLS</text>
   </g>
   <g transform="translate(22, 198)">
@@ -92,12 +92,12 @@
     <rect x="108" y="-7" width="5.0" height="6" rx="3" fill="#F59E0B">
       <animate attributeName="fill-opacity" values="0.88;1;0.88" dur="3.2s" begin="0.80s" repeatCount="indefinite" />
     </rect>
-    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">3.9%</text>
+    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">3.8%</text>
     <text x="386" y="0" text-anchor="end" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">MinimalPlayer</text>
   </g>
 
   <!-- Footer -->
   <g transform="translate(22, 228)">
-    <text x="0" y="0" fill="#525866" font-family="'Geist Mono', monospace" font-size="8.5">METRIC::GITHUB_API · 1.39 MB ANALYZED (EXCL. FORKS)</text>
+    <text x="0" y="0" fill="#525866" font-family="'Geist Mono', monospace" font-size="8.5">METRIC::GITHUB_API · 1.45 MB ANALYZED (EXCL. FORKS)</text>
   </g>
 </svg>
