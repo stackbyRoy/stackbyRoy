@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 156" width="100%" height="156" fill="none">
+  <rect x="1" y="1" width="878" height="154" rx="8" fill="#0E1118" stroke="#222630" stroke-width="1" />
+
+  <g transform="translate(28, 30)">
+    <text x="0" y="0" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.1">02 / LATEST SIGNING · ANDROID PUZZLE GAME</text>
+  </g>
+
+  <g transform="translate(28, 58)">
+    <text x="0" y="0" fill="#F5F5F7" font-family="'Geist', 'Inter', -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.3">ARROW JAM</text>
+  </g>
+
+  <g transform="translate(28, 86)">
+    <text x="0" y="0" fill="#8E96A4" font-family="'Geist', 'Inter', -apple-system, sans-serif" font-size="13" font-weight="400">Spatial puzzle game with procedural level generation, PCM audio synthesis, and tactile haptics.</text>
+  </g>
+
+  <g>
+    <rect x="28.0" y="112" width="56.8" height="21" rx="3.5" fill="#151A25" stroke="#252C3B" stroke-width="1" />
+    <text x="56.4" y="126" text-anchor="middle" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600">KOTLIN</text>
+    <rect x="92.8" y="112" width="63.6" height="21" rx="3.5" fill="#151A25" stroke="#252C3B" stroke-width="1" />
+    <text x="124.6" y="126" text-anchor="middle" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600">COMPOSE</text>
+    <rect x="164.4" y="112" width="56.8" height="21" rx="3.5" fill="#151A25" stroke="#252C3B" stroke-width="1" />
+    <text x="192.8" y="126" text-anchor="middle" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600">SQLITE</text>
+    <rect x="229.2" y="112" width="124.8" height="21" rx="3.5" fill="#151A25" stroke="#252C3B" stroke-width="1" />
+    <text x="291.6" y="126" text-anchor="middle" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600">PROCEDURAL AUDIO</text>
+  </g>
+
+  <!-- Animated Tactile Arrow Escape Grid -->
+  <g transform="translate(642, 20)">
+    <rect x="0" y="0" width="210" height="116" rx="6" fill="#090C11" stroke="#222938" stroke-width="1.2" />
+    <!-- Subtle 3x3 Puzzle Grid -->
+    <line x1="70" y1="14" x2="70" y2="86" stroke="#19202C" stroke-width="1" />
+    <line x1="140" y1="14" x2="140" y2="86" stroke="#19202C" stroke-width="1" />
+    <line x1="22" y1="38" x2="188" y2="38" stroke="#19202C" stroke-width="1" />
+    <line x1="22" y1="62" x2="188" y2="62" stroke="#19202C" stroke-width="1" />
+
+    <!-- Static Interlocking Arrows -->
+    <g stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 46 66 V 80 M 41 75 L 46 80 L 51 75" />
+      <path d="M 105 20 V 34 M 100 25 L 105 20 L 110 25" />
+    </g>
+
+    <!-- Dashed Trajectory Sightline -->
+    <line x1="46" y1="26" x2="174" y2="26" stroke="#2F80ED" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3" />
+    <!-- Animated Escaping Arrow 1 (Right dash) -->
+    <g stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 32 26 H 52 M 46 21 L 52 26 L 46 31">
+        <animateTransform attributeName="transform" type="translate" values="0,0; 124,0; 124,0; 0,0" keyTimes="0; 0.45; 0.75; 1" dur="3.4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1; 1; 0.15; 1" keyTimes="0; 0.45; 0.75; 1" dur="3.4s" repeatCount="indefinite" />
+      </path>
+    </g>
+
+    <!-- Animated Escaping Arrow 2 (Left dash) -->
+    <line x1="168" y1="50" x2="34" y2="50" stroke="#10B981" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3" />
+    <g stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 164 50 H 144 M 150 45 L 144 50 L 150 55">
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,0; -112,0; 0,0" keyTimes="0; 0.25; 0.72; 1" dur="3.4s" repeatCount="indefinite" />
+      </path>
+    </g>
+
+    <text x="105" y="106" text-anchor="middle" fill="#525866" font-family="'Geist Mono', monospace" font-size="8">SPATIAL PUZZLE · COMPOSE CANVAS</text>
+  </g>
+</svg>
