@@ -1,29 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Supabase">
-  <style>
-    .blueprint-bg {
-      stroke: #2F80ED;
-      opacity: 0.35;
-      stroke-width: 1.8;
-    }
-    .blueprint-draw {
-      stroke: #38BDF8;
-      stroke-width: 2.1;
-      stroke-dasharray: 100;
-      stroke-dashoffset: 0;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .blueprint-bg { display: none; }
-      .blueprint-draw { stroke: #2F80ED; stroke-dashoffset: 0; opacity: 1; }
-    }
-  </style>
-  <g class="blueprint-base">
-    <path d="M 26.5 7 L 12 26.5 H 24 L 21.5 41 L 36 21.5 H 24 Z" class="blueprint-bg" />
-  </g>
-  <g class="blueprint-active">
-    <path d="M 26.5 7 L 12 26.5 H 24 L 21.5 41 L 36 21.5 H 24 Z" class="blueprint-draw" pathLength="100">
-      <animate attributeName="stroke-dashoffset" values="0; 0; 100; 0; 0" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.12s" />
-      <animate attributeName="opacity" values="0.95; 1; 0.35; 1; 0.95" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.12s" />
-      <animate attributeName="stroke" values="#2F80ED; #38BDF8; #2F80ED; #10B981; #2F80ED" keyTimes="0; 0.35; 0.6; 0.85; 1" dur="4.6s" repeatCount="indefinite" begin="0.12s" />
-    </path>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-label="Supabase">
+  <defs>
+    <clipPath id="tileClip_supabase">
+      <rect x="1.5" y="1.5" width="61" height="61" rx="14" />
+    </clipPath>
+    <radialGradient id="tileBg_supabase" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#1B2232" />
+      <stop offset="100%" stop-color="#0D1119" />
+    </radialGradient>
+    <linearGradient id="tileSheen_supabase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Tactical Dark Crest Tile -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="url(#tileBg_supabase)" stroke="#242C3D" stroke-width="1.2" />
+
+  <!-- Subtle Animated Accent Rim & Corner Brackets -->
+  <path d="M 7 15 V 9 C 7 7.9 7.9 7 9 7 H 15" stroke="#3ECF8E" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.7">
+    <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="3.6s" begin="1.12s" repeatCount="indefinite" />
+  </path>
+  <path d="M 57 49 V 55 C 57 56.1 56.1 57 55 57 H 49" stroke="#3ECF8E" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.7">
+    <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="3.6s" begin="1.12s" repeatCount="indefinite" />
+  </path>
+
+  <!-- Official Brand Vector Logo -->
+  <svg x="13" y="11" width="38" height="38" viewBox="0 0 128 128">
+    <defs><linearGradient id="a" x1="53.974" x2="94.163" y1="54.974" y2="71.829" gradientTransform="translate(29.387 60.096) scale(1.1436)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#249361"/><stop offset="1" stop-color="#3ecf8e"/></linearGradient><linearGradient id="b" x1="36.156" x2="54.484" y1="30.578" y2="65.081" gradientTransform="translate(29.387 60.096) scale(1.1436)" gradientUnits="userSpaceOnUse"><stop offset="0"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><path fill="url(#a)" d="M102.24 186.21c-3.267 4.117-9.904 1.862-9.977-3.397l-1.156-76.906h51.715c9.365 0 14.587 10.817 8.763 18.149z" transform="translate(-27.722 -60.338)"/><path fill="url(#b)" fill-opacity=".2" d="M102.24 186.21c-3.267 4.117-9.904 1.862-9.977-3.397l-1.156-76.906h51.715c9.365 0 14.587 10.817 8.763 18.149z" transform="translate(-27.722 -60.338)"/><path fill="#3ecf8e" d="M53.484 2.128c3.267-4.117 9.905-1.862 9.977 3.396l.508 76.907H12.902c-9.365 0-14.587-10.817-8.764-18.149z"/>
+  </svg>
+
+  <!-- Bottom Tactical Status Accent Bar -->
+  <rect x="23" y="55.5" width="18" height="2" rx="1" fill="#3ECF8E" fill-opacity="0.75">
+    <animate attributeName="fill-opacity" values="0.4;1;0.4" dur="3.2s" begin="1.12s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Diagonal Floodlight Glass Sheen -->
+  <g clip-path="url(#tileClip_supabase)">
+    <rect x="-42" y="-10" width="24" height="90" transform="rotate(24 32 32)" fill="url(#tileSheen_supabase)">
+      <animate attributeName="x" values="-48;96" dur="5.2s" begin="1.12s" repeatCount="indefinite" />
+    </rect>
   </g>
 </svg>
