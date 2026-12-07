@@ -1,51 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 142" width="100%" height="142" fill="none">
-  <rect x="1" y="1" width="738" height="140" rx="8" fill="#0E0E12" stroke="#222226" stroke-width="1" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 156" width="100%" height="156" fill="none">
+  <rect x="1" y="1" width="878" height="154" rx="8" fill="#0E1118" stroke="#222630" stroke-width="1" />
 
-  <g transform="translate(24, 28)">
-    <text x="0" y="0" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="11" font-weight="600" letter-spacing="1">03 / DESIGN SYSTEM &amp; MANIFESTO</text>
+  <g transform="translate(28, 30)">
+    <text x="0" y="0" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.1">04 / CLUB MANIFESTO · WEB ARCHITECTURE</text>
   </g>
 
-  <g transform="translate(24, 56)">
-    <text x="0" y="0" fill="#F5F5F7" font-family="'Geist', 'Inter', -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.3">PORTFOLIO</text>
+  <g transform="translate(28, 58)">
+    <text x="0" y="0" fill="#F5F5F7" font-family="'Geist', 'Inter', -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.3">PORTFOLIO</text>
   </g>
 
-  <g transform="translate(24, 82)">
-    <text x="0" y="0" fill="#86868B" font-family="'Geist', 'Inter', -apple-system, sans-serif" font-size="13" font-weight="400">Personal portfolio website &amp; visual representation of purposeful engineering and restraint.</text>
+  <g transform="translate(28, 86)">
+    <text x="0" y="0" fill="#8E96A4" font-family="'Geist', 'Inter', -apple-system, sans-serif" font-size="13" font-weight="400">Personal developer portfolio engineered in vanilla web standards with dark design-token discipline.</text>
   </g>
 
-  
-        <g transform="translate(24, 105)">
-          <rect width="52.0" height="20" rx="3" fill="#18181D" stroke="#222228" stroke-width="1" />
-          <text x="26.0" y="13.5" text-anchor="middle" fill="#86868B" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.5">HTML5</text>
-        </g>
-        
-        <g transform="translate(84.0, 105)">
-          <rect width="95.2" height="20" rx="3" fill="#18181D" stroke="#222228" stroke-width="1" />
-          <text x="47.6" y="13.5" text-anchor="middle" fill="#86868B" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.5">VANILLA CSS</text>
-        </g>
-        
-        <g transform="translate(187.2, 105)">
-          <rect width="88.0" height="20" rx="3" fill="#18181D" stroke="#222228" stroke-width="1" />
-          <text x="44.0" y="13.5" text-anchor="middle" fill="#86868B" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.5">JAVASCRIPT</text>
-        </g>
-        
+  <g>
+    <rect x="28.0" y="112" width="50.0" height="21" rx="3.5" fill="#151A25" stroke="#252C3B" stroke-width="1" />
+    <text x="53.0" y="126" text-anchor="middle" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600">HTML5</text>
+    <rect x="86.0" y="112" width="90.8" height="21" rx="3.5" fill="#151A25" stroke="#252C3B" stroke-width="1" />
+    <text x="131.4" y="126" text-anchor="middle" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600">VANILLA CSS</text>
+    <rect x="184.8" y="112" width="63.6" height="21" rx="3.5" fill="#151A25" stroke="#252C3B" stroke-width="1" />
+    <text x="216.6" y="126" text-anchor="middle" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600">ES6+ JS</text>
+  </g>
 
-  
-        <g transform="translate(560, 24)" opacity="0.9">
-          <rect x="0" y="0" width="130" height="96" rx="4" fill="#0A0A0C" stroke="#222228" stroke-width="1.5" />
-          <line x1="0" y1="16" x2="130" y2="16" stroke="#1A1A22" stroke-width="1" />
-          <circle cx="8" cy="8" r="2" fill="#313136" />
-          <circle cx="15" cy="8" r="2" fill="#313136" />
-          <circle cx="22" cy="8" r="2" fill="#313136" />
-          <circle cx="65" cy="54" r="12" fill="#131317" stroke="#2F80ED" stroke-width="1" />
-          <circle cx="65" cy="54" r="4" fill="#2F80ED" />
-          <line x1="25" y1="40" x2="53" y2="50" stroke="#222228" stroke-width="1" />
-          <circle cx="25" cy="40" r="3" fill="#515155" />
-          <line x1="105" y1="40" x2="77" y2="50" stroke="#222228" stroke-width="1" />
-          <circle cx="105" cy="40" r="3" fill="#515155" />
-          <line x1="65" y1="66" x2="65" y2="82" stroke="#222228" stroke-width="1" />
-          <circle cx="65" cy="82" r="3" fill="#515155" />
-          <text x="65" y="112" text-anchor="middle" fill="#515155" font-family="'Geist Mono', monospace" font-size="8">DESIGN SYSTEM · VANILLA</text>
-        </g>
-        
+  <!-- Animated Tactical Formation Web Canvas -->
+  <g transform="translate(642, 20)">
+    <rect x="0" y="0" width="210" height="116" rx="6" fill="#090C11" stroke="#222938" stroke-width="1.2" />
+    <line x1="0" y1="20" x2="210" y2="20" stroke="#1B2230" stroke-width="1" />
+    <circle cx="12" cy="10" r="2.2" fill="#334155" />
+    <circle cx="21" cy="10" r="2.2" fill="#334155" />
+    <circle cx="30" cy="10" r="2.2" fill="#334155" />
+
+    <!-- Formation Node Mesh -->
+    <line x1="48" y1="42" x2="105" y2="58" stroke="#253244" stroke-width="1.2" />
+    <line x1="162" y1="42" x2="105" y2="58" stroke="#253244" stroke-width="1.2" />
+    <line x1="105" y1="58" x2="105" y2="86" stroke="#253244" stroke-width="1.2" />
+    <circle cx="48" cy="42" r="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1" />
+    <circle cx="162" cy="42" r="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1" />
+    <circle cx="105" cy="86" r="4" fill="#1E293B" stroke="#10B981" stroke-width="1" />
+
+    <circle cx="105" cy="58" r="11" fill="#111622" stroke="#2F80ED" stroke-width="1.2">
+      <animate attributeName="r" values="10;14;10" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="stroke-opacity" values="1;0.35;1" dur="3s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="105" cy="58" r="4" fill="#2F80ED" />
+
+    <!-- Traveling Packet -->
+    <circle cx="0" cy="0" r="2.5" fill="#38BDF8">
+      <animateMotion dur="4.2s" repeatCount="indefinite" path="M 48 42 L 105 58 L 162 42 L 105 58 L 105 86 Z" />
+    </circle>
+
+    <text x="105" y="106" text-anchor="middle" fill="#525866" font-family="'Geist Mono', monospace" font-size="8">DESIGN TOKENS · VANILLA WEB</text>
+  </g>
 </svg>
