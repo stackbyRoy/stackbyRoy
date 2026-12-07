@@ -173,7 +173,7 @@ Official technology logos framed inside dark animated matchday crests across eve
 <table width="100%" align="center">
   <tr>
     <td align="center" width="20%">
-      <img src="./assets/icons/animated/kotlin.svg" width="44" height="44" alt="Kotlin" /><br/>
+      <img src="./assets/icons/animated/kotlin.svg" width="52" height="52" alt="Kotlin" /><br/>
       <sub><b>Kotlin</b></sub><br/>
       <kbd>Android / Primary</kbd>
     </td>
