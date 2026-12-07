@@ -216,7 +216,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Component Systems</kbd>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/html.svg" width="44" height="44" alt="HTML5" /><br/>
+      <img src="./assets/icons/animated/html.svg" width="52" height="52" alt="HTML5" /><br/>
       <sub><b>HTML5</b></sub><br/>
       <kbd>Semantic Structure</kbd>
     </td>
