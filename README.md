@@ -267,7 +267,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Mobile SDK</kbd>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/git.svg" width="44" height="44" alt="Git" /><br/>
+      <img src="./assets/icons/animated/git.svg" width="52" height="52" alt="Git" /><br/>
       <sub><b>Git</b></sub><br/>
       <kbd>Version Control</kbd>
     </td>
