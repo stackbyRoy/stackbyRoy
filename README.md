@@ -288,14 +288,21 @@ Official technology logos framed inside dark animated matchday crests across eve
 
 <img src="./assets/branding/divider.svg" width="100%" alt="Halfway Line Divider" />
 
-### `04` / PITCH ANALYTICS &amp; CONTRIBUTION HEATMAP
+### `04` / LIVE MATCHDAY TELEMETRY &amp; PITCH HIT MAP
 
-Every commit mapped onto a 53-week tactical pitch — from defensive build-up to clinical penalty-box shipping.
+Every commit mapped dynamically onto a 53-week tactical pitch — featuring the **Pitch Hit Map**, **Unbeaten Run** (current streak), **Record Win Streak** (longest streak), **Prior Season Haul** (last calendar year), **Possession Split**, and **Match Form**. Auto-synced via GitHub Actions (plus an optional on-the-fly serverless SVG endpoint at [`api/telemetry.py`](./api/telemetry.py)).
+
+<br/>
+
+<!-- Auto-synced SVG telemetry (or deploy to Vercel and swap src to https://<your-app>.vercel.app/api/telemetry?card=heatmap|streak|languages|cadence) -->
+<div align="center">
+  <img src="./assets/activity/heatmap.svg" width="100%" alt="53-Week Tactical Pitch Hit Map" />
+</div>
 
 <br/>
 
 <div align="center">
-  <img src="./assets/activity/heatmap.svg" width="100%" alt="53-Week Football Pitch Contribution Heatmap" />
+  <img src="./assets/activity/streak.svg" width="100%" alt="Matchday Honours - Unbeaten Run, Record Win Streak, and Prior Season Haul" />
 </div>
 
 <br/>
