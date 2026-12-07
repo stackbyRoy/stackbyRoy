@@ -2,51 +2,18 @@
   <style>
     .blueprint-bg {
       stroke: #2F80ED;
-      opacity: 0.18;
-      stroke-width: 2;
+      opacity: 0.35;
+      stroke-width: 1.8;
     }
     .blueprint-draw {
-      stroke: #2F80ED;
-      stroke-width: 2;
+      stroke: #38BDF8;
+      stroke-width: 2.1;
       stroke-dasharray: 100;
-      stroke-dashoffset: 100;
-      opacity: 0;
-      animation: blueprintDraw 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-    @keyframes blueprintDraw {
-      0% {
-        stroke-dashoffset: 100;
-        opacity: 0;
-      }
-      5% {
-        opacity: 1;
-      }
-      35% {
-        stroke-dashoffset: 0;
-        opacity: 1;
-      }
-      75% {
-        stroke-dashoffset: 0;
-        opacity: 1;
-      }
-      90% {
-        stroke-dashoffset: 100;
-        opacity: 0;
-      }
-      100% {
-        stroke-dashoffset: 100;
-        opacity: 0;
-      }
+      stroke-dashoffset: 0;
     }
     @media (prefers-reduced-motion: reduce) {
-      .blueprint-draw {
-        animation: none;
-        stroke-dashoffset: 0;
-        opacity: 1;
-      }
-      .blueprint-bg {
-        display: none;
-      }
+      .blueprint-bg { display: none; }
+      .blueprint-draw { stroke: #2F80ED; stroke-dashoffset: 0; opacity: 1; }
     }
   </style>
   <g class="blueprint-base">
@@ -58,29 +25,35 @@
     <circle cx="24" cy="15" r="2.2" class="blueprint-bg" />
   </g>
   <g class="blueprint-active">
-    <path d="M 21.5 9.5 L 38.5 26.5 C 39.8 27.8 39.8 30 38.5 31.3 L 31.3 38.5 C 30 39.8 27.8 39.8 26.5 38.5 L 9.5 21.5 C 8.2 20.2 8.2 18 9.5 16.7 L 16.7 9.5 C 18 8.2 20.2 8.2 21.5 9.5 Z" class="blueprint-draw" pathLength="100" style="animation-delay: 240ms;">
-      <animate attributeName="stroke-dashoffset" values="100; 100; 0; 0; 100; 100" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.24s" />
-      <animate attributeName="opacity" values="0; 1; 1; 1; 0; 0" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.24s" />
+    <path d="M 21.5 9.5 L 38.5 26.5 C 39.8 27.8 39.8 30 38.5 31.3 L 31.3 38.5 C 30 39.8 27.8 39.8 26.5 38.5 L 9.5 21.5 C 8.2 20.2 8.2 18 9.5 16.7 L 16.7 9.5 C 18 8.2 20.2 8.2 21.5 9.5 Z" class="blueprint-draw" pathLength="100">
+      <animate attributeName="stroke-dashoffset" values="0; 0; 100; 0; 0" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.24s" />
+      <animate attributeName="opacity" values="0.95; 1; 0.35; 1; 0.95" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.24s" />
+      <animate attributeName="stroke" values="#2F80ED; #38BDF8; #2F80ED; #10B981; #2F80ED" keyTimes="0; 0.35; 0.6; 0.85; 1" dur="4.6s" repeatCount="indefinite" begin="0.24s" />
     </path>
-    <path d="M 19 24 H 28" class="blueprint-draw" pathLength="100" style="animation-delay: 320ms;">
-      <animate attributeName="stroke-dashoffset" values="100; 100; 0; 0; 100; 100" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.32s" />
-      <animate attributeName="opacity" values="0; 1; 1; 1; 0; 0" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.32s" />
+    <path d="M 19 24 H 28" class="blueprint-draw" pathLength="100">
+      <animate attributeName="stroke-dashoffset" values="0; 0; 100; 0; 0" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.32s" />
+      <animate attributeName="opacity" values="0.95; 1; 0.35; 1; 0.95" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.32s" />
+      <animate attributeName="stroke" values="#2F80ED; #38BDF8; #2F80ED; #10B981; #2F80ED" keyTimes="0; 0.35; 0.6; 0.85; 1" dur="4.6s" repeatCount="indefinite" begin="0.32s" />
     </path>
-    <path d="M 24 24 V 17" class="blueprint-draw" pathLength="100" style="animation-delay: 400ms;">
-      <animate attributeName="stroke-dashoffset" values="100; 100; 0; 0; 100; 100" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.40s" />
-      <animate attributeName="opacity" values="0; 1; 1; 1; 0; 0" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.40s" />
+    <path d="M 24 24 V 17" class="blueprint-draw" pathLength="100">
+      <animate attributeName="stroke-dashoffset" values="0; 0; 100; 0; 0" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.40s" />
+      <animate attributeName="opacity" values="0.95; 1; 0.35; 1; 0.95" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.40s" />
+      <animate attributeName="stroke" values="#2F80ED; #38BDF8; #2F80ED; #10B981; #2F80ED" keyTimes="0; 0.35; 0.6; 0.85; 1" dur="4.6s" repeatCount="indefinite" begin="0.40s" />
     </path>
-    <circle cx="17" cy="24" r="2.2" class="blueprint-draw" pathLength="100" style="animation-delay: 480ms;">
-      <animate attributeName="stroke-dashoffset" values="100; 100; 0; 0; 100; 100" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.48s" />
-      <animate attributeName="opacity" values="0; 1; 1; 1; 0; 0" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.48s" />
+    <circle cx="17" cy="24" r="2.2" class="blueprint-draw" pathLength="100">
+      <animate attributeName="stroke-dashoffset" values="0; 0; 100; 0; 0" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.48s" />
+      <animate attributeName="opacity" values="0.95; 1; 0.35; 1; 0.95" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.48s" />
+      <animate attributeName="stroke" values="#2F80ED; #38BDF8; #2F80ED; #10B981; #2F80ED" keyTimes="0; 0.35; 0.6; 0.85; 1" dur="4.6s" repeatCount="indefinite" begin="0.48s" />
     </circle>
-    <circle cx="30" cy="24" r="2.2" class="blueprint-draw" pathLength="100" style="animation-delay: 560ms;">
-      <animate attributeName="stroke-dashoffset" values="100; 100; 0; 0; 100; 100" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.56s" />
-      <animate attributeName="opacity" values="0; 1; 1; 1; 0; 0" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.56s" />
+    <circle cx="30" cy="24" r="2.2" class="blueprint-draw" pathLength="100">
+      <animate attributeName="stroke-dashoffset" values="0; 0; 100; 0; 0" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.56s" />
+      <animate attributeName="opacity" values="0.95; 1; 0.35; 1; 0.95" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.56s" />
+      <animate attributeName="stroke" values="#2F80ED; #38BDF8; #2F80ED; #10B981; #2F80ED" keyTimes="0; 0.35; 0.6; 0.85; 1" dur="4.6s" repeatCount="indefinite" begin="0.56s" />
     </circle>
-    <circle cx="24" cy="15" r="2.2" class="blueprint-draw" pathLength="100" style="animation-delay: 640ms;">
-      <animate attributeName="stroke-dashoffset" values="100; 100; 0; 0; 100; 100" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.64s" />
-      <animate attributeName="opacity" values="0; 1; 1; 1; 0; 0" keyTimes="0; 0.05; 0.35; 0.75; 0.90; 1" dur="4s" repeatCount="indefinite" begin="0.64s" />
+    <circle cx="24" cy="15" r="2.2" class="blueprint-draw" pathLength="100">
+      <animate attributeName="stroke-dashoffset" values="0; 0; 100; 0; 0" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.64s" />
+      <animate attributeName="opacity" values="0.95; 1; 0.35; 1; 0.95" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="0.64s" />
+      <animate attributeName="stroke" values="#2F80ED; #38BDF8; #2F80ED; #10B981; #2F80ED" keyTimes="0; 0.35; 0.6; 0.85; 1" dur="4.6s" repeatCount="indefinite" begin="0.64s" />
     </circle>
   </g>
 </svg>
