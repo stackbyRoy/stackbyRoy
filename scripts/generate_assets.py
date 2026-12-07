@@ -311,265 +311,97 @@ def fetch_live_telemetry(username: str = "stackbyRoy") -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Geometric Outline Tech Stack Icons (17 icons)
+# Official Brand Tech Stack Icons (17 icons, sourced from Devicon)
 # ---------------------------------------------------------------------------
 ICONS_DATA = {
-    "kotlin": {
-        "name": "Kotlin",
-        "category": "Languages",
-        "elements": [
-            ("path", "M 8 8 H 40 L 8 40 Z"),
-            ("path", "M 24 24 L 40 40 H 8 Z"),
-            ("path", "M 24 24 L 40 8"),
-        ],
-    },
-    "typescript": {
-        "name": "TypeScript",
-        "category": "Languages",
-        "elements": [
-            ("path", "M 10 8 H 38 C 39.1 8 40 8.9 40 10 V 38 C 40 39.1 39.1 40 38 40 H 10 C 8.9 40 8 39.1 8 38 V 10 C 8 8.9 8.9 8 10 8 Z"),
-            ("path", "M 13 21 H 23"),
-            ("path", "M 18 21 V 34"),
-            ("path", "M 34.5 22.5 C 31.5 20.8 27 21.8 27 25 C 27 28.2 34.5 27.8 34.5 31.2 C 34.5 34.4 29.8 35 26.5 33.4"),
-        ],
-    },
-    "python": {
-        "name": "Python",
-        "category": "Languages",
-        "elements": [
-            ("path", "M 24 6 C 17 6 15.5 9 15.5 13 V 16.5 H 24 V 18 H 12 C 7.5 18 6 21 6 26 C 6 32 9 33.5 13.5 33.5 H 16.5 V 29.5 C 16.5 25.5 20 22 24 22 H 32 C 34.5 22 36.5 20 36.5 17.5 V 13 C 36.5 8.5 33 6 28.5 6 Z"),
-            ("circle", (20, 11, 1.5)),
-            ("path", "M 24 42 C 31 42 32.5 39 32.5 35 V 31.5 H 24 V 30 H 36 C 40.5 30 42 27 42 22 C 42 16 39 14.5 34.5 14.5 H 31.5 V 18.5 C 31.5 22.5 28 26 24 26 H 16 C 13.5 26 11.5 28 11.5 30.5 V 35 C 11.5 39.5 15 42 19.5 42 Z"),
-            ("circle", (28, 37, 1.5)),
-        ],
-    },
-    "cpp": {
-        "name": "C++",
-        "category": "Languages",
-        "elements": [
-            ("path", "M 24 5 L 40.5 14.5 L 40.5 33.5 L 24 43 L 7.5 33.5 L 7.5 14.5 Z"),
-            ("path", "M 19 17 L 13 20.5 L 13 27.5 L 19 31"),
-            ("path", "M 22 24 H 28"),
-            ("path", "M 25 21 V 27"),
-            ("path", "M 30 24 H 36"),
-            ("path", "M 33 21 V 27"),
-        ],
-    },
-    "javascript": {
-        "name": "JavaScript",
-        "category": "Languages",
-        "elements": [
-            ("path", "M 10 8 H 38 C 39.1 8 40 8.9 40 10 V 38 C 40 39.1 39.1 40 38 40 H 10 C 8.9 40 8 39.1 8 38 V 10 C 8 8.9 8.9 8 10 8 Z"),
-            ("path", "M 18 20 V 31 C 18 34 15 34.5 13.5 33"),
-            ("path", "M 33 21 C 29 19.5 24 21 24 24.5 C 24 28.5 33 28 33 31.5 C 33 35 28 35.5 24 34"),
-        ],
-    },
-    "compose": {
-        "name": "Jetpack Compose",
-        "category": "UI & Frontend",
-        "elements": [
-            ("path", "M 24 6 L 39 14.5 V 31.5 L 24 40 L 9 31.5 V 14.5 Z"),
-            ("path", "M 24 14 L 32 18.6 V 27.4 L 24 32 L 16 27.4 V 18.6 Z"),
-            ("path", "M 24 6 V 14"),
-            ("path", "M 39 31.5 L 32 27.4"),
-            ("path", "M 9 31.5 L 16 27.4"),
-        ],
-    },
-    "react": {
-        "name": "React",
-        "category": "UI & Frontend",
-        "elements": [
-            ("circle", (24, 24, 3)),
-            ("ellipse", (24, 24, 19, 7.2, 0)),
-            ("ellipse", (24, 24, 19, 7.2, 60)),
-            ("ellipse", (24, 24, 19, 7.2, 120)),
-        ],
-    },
-    "html": {
-        "name": "HTML5",
-        "category": "UI & Frontend",
-        "elements": [
-            ("path", "M 9 7 L 12 37 L 24 41 L 36 37 L 39 7 Z"),
-            ("path", "M 19 19 L 14 24 L 19 29"),
-            ("path", "M 22 30 L 26 18"),
-            ("path", "M 29 19 L 34 24 L 29 29"),
-        ],
-    },
-    "css": {
-        "name": "CSS3",
-        "category": "UI & Frontend",
-        "elements": [
-            ("path", "M 9 7 L 12 37 L 24 41 L 36 37 L 39 7 Z"),
-            ("path", "M 20 16 C 17.5 16 16.5 18 16.5 21 C 16.5 23 15 24 13.5 24 C 15 24 16.5 25 16.5 27 C 16.5 30 17.5 32 20 32"),
-            ("path", "M 28 16 C 30.5 16 31.5 18 31.5 21 C 31.5 23 33 24 34.5 24 C 33 24 31.5 25 31.5 27 C 31.5 30 30.5 32 28 32"),
-        ],
-    },
-    "supabase": {
-        "name": "Supabase",
-        "category": "Backend & Data",
-        "elements": [
-            ("path", "M 26.5 7 L 12 26.5 H 24 L 21.5 41 L 36 21.5 H 24 Z"),
-        ],
-    },
-    "postgresql": {
-        "name": "PostgreSQL",
-        "category": "Backend & Data",
-        "elements": [
-            ("path", "M 24 37 C 21 37 19 35 19 32 C 19 28 23 27 27 27"),
-            ("path", "M 20 31 C 14.5 31 10 26.5 10 20.5 C 10 13.5 16.5 8.5 24.5 8.5 C 32 8.5 37.5 13.5 37.5 20.5 C 37.5 26.5 33 31 29 31"),
-            ("path", "M 28 14.5 C 32 18 32 24 27.5 27.5"),
-            ("circle", (20, 17, 1.5)),
-            ("path", "M 22.5 31 C 24 33.5 26.5 33.5 27.5 29.5"),
-        ],
-    },
-    "nodejs": {
-        "name": "Node.js",
-        "category": "Backend & Data",
-        "elements": [
-            ("path", "M 24 5 L 41 14.8 L 41 33.2 L 24 43 L 7 33.2 L 7 14.8 Z"),
-            ("path", "M 24 5 V 24 L 41 33.2"),
-            ("path", "M 24 24 L 7 33.2"),
-            ("path", "M 24 14.5 L 32.5 19.5 V 29"),
-        ],
-    },
-    "express": {
-        "name": "Express",
-        "category": "Backend & Data",
-        "elements": [
-            ("path", "M 10 9 H 38 C 39.1 9 40 9.9 40 11 V 37 C 40 38.1 39.1 39 38 39 H 10 C 8.9 39 8 38.1 8 37 V 11 C 8 9.9 8.9 9 10 9 Z"),
-            ("path", "M 14 24 H 22 C 22 19.5 15 19.5 15 24 C 15 28.5 22 28.5 22.5 26.5"),
-            ("path", "M 26 19.5 L 34 28.5"),
-            ("path", "M 34 19.5 L 26 28.5"),
-        ],
-    },
-    "android": {
-        "name": "Android",
-        "category": "Platforms & Tooling",
-        "elements": [
-            ("path", "M 11 25 A 13 13 0 0 1 37 25 Z"),
-            ("path", "M 17 13 L 13.5 7.5"),
-            ("path", "M 31 13 L 34.5 7.5"),
-            ("circle", (18.5, 19.5, 1.5)),
-            ("circle", (29.5, 19.5, 1.5)),
-            ("path", "M 11 28 H 37"),
-        ],
-    },
-    "git": {
-        "name": "Git",
-        "category": "Platforms & Tooling",
-        "elements": [
-            ("path", "M 21.5 9.5 L 38.5 26.5 C 39.8 27.8 39.8 30 38.5 31.3 L 31.3 38.5 C 30 39.8 27.8 39.8 26.5 38.5 L 9.5 21.5 C 8.2 20.2 8.2 18 9.5 16.7 L 16.7 9.5 C 18 8.2 20.2 8.2 21.5 9.5 Z"),
-            ("path", "M 19 24 H 28"),
-            ("path", "M 24 24 V 17"),
-            ("circle", (17, 24, 2.2)),
-            ("circle", (30, 24, 2.2)),
-            ("circle", (24, 15, 2.2)),
-        ],
-    },
-    "github": {
-        "name": "GitHub",
-        "category": "Platforms & Tooling",
-        "elements": [
-            ("path", "M 24 6 C 14.06 6 6 14.06 6 24 C 6 31.95 11.16 38.7 18.32 41.08 C 19.22 41.25 19.55 40.69 19.55 40.21 C 19.55 39.79 19.53 38.25 19.53 36.7 C 14.53 37.78 13.48 34.58 13.48 34.58 C 12.66 32.5 11.48 31.95 11.48 31.95 C 9.85 30.84 11.6 30.86 11.6 30.86 C 13.4 30.99 14.35 32.72 14.35 32.72 C 15.95 35.46 18.55 34.67 19.57 34.21 C 19.73 33.05 20.2 32.25 20.71 31.81 C 16.72 31.36 12.52 29.81 12.52 22.91 C 12.52 20.94 13.22 19.33 14.37 18.07 C 14.18 17.61 13.56 15.78 14.55 13.31 C 14.55 13.31 16.06 12.83 19.5 15.16 C 20.94 14.76 22.47 14.56 24 14.55 C 25.53 14.56 27.06 14.76 28.5 15.16 C 31.94 12.83 33.45 13.31 33.45 13.31 C 34.44 15.78 33.82 17.61 33.63 18.07 C 34.78 19.33 35.48 20.94 35.48 22.91 C 35.48 29.83 31.27 31.35 27.27 31.8 C 27.91 32.35 28.48 33.44 28.48 35.12 C 28.48 37.53 28.46 39.48 28.46 40.21 C 28.46 40.7 28.78 41.27 29.69 41.08 C 36.84 38.69 42 31.95 42 24 C 42 14.06 33.94 6 24 6 Z"),
-        ],
-    },
-    "linux": {
-        "name": "Linux",
-        "category": "Platforms & Tooling",
-        "elements": [
-            ("path", "M 20 14 C 20 10 28 10 28 14"),
-            ("path", "M 21 16 L 24 19 L 27 16 Z"),
-            ("circle", (22, 13, 1)),
-            ("circle", (26, 13, 1)),
-            ("path", "M 20 14 C 15 17 12 24 12 32 C 12 37 14 40 19 40 C 22 40 26 40 29 40 C 34 40 36 37 36 32 C 36 24 33 17 28 14"),
-            ("path", "M 12 27 C 8 29 7 33 10 35 C 13 36 14 33 14 30"),
-            ("path", "M 36 27 C 40 29 41 33 38 35 C 35 36 34 33 34 30"),
-            ("path", "M 18 28 C 18 24 30 24 30 28 C 30 35 18 35 18 28"),
-            ("path", "M 15 40 C 13 42 16 43 19 42"),
-            ("path", "M 33 40 C 35 42 32 43 29 42"),
-        ],
-    },
+    "kotlin": {"name": "Kotlin", "category": "Languages", "accent": "#7F52FF"},
+    "typescript": {"name": "TypeScript", "category": "Languages", "accent": "#3178C6"},
+    "python": {"name": "Python", "category": "Languages", "accent": "#3776AB"},
+    "cpp": {"name": "C++", "category": "Languages", "accent": "#00599C"},
+    "javascript": {"name": "JavaScript", "category": "Languages", "accent": "#F7DF1E"},
+    "compose": {"name": "Jetpack Compose", "category": "UI & Frontend", "accent": "#4285F4"},
+    "react": {"name": "React", "category": "UI & Frontend", "accent": "#61DAFB"},
+    "html": {"name": "HTML5", "category": "UI & Frontend", "accent": "#E34F26"},
+    "css": {"name": "CSS3", "category": "UI & Frontend", "accent": "#1572B6"},
+    "supabase": {"name": "Supabase", "category": "Backend & Data", "accent": "#3ECF8E"},
+    "postgresql": {"name": "PostgreSQL", "category": "Backend & Data", "accent": "#4169E1"},
+    "nodejs": {"name": "Node.js", "category": "Backend & Data", "accent": "#5FA04E"},
+    "express": {"name": "Express", "category": "Backend & Data", "accent": "#E2E8F0"},
+    "android": {"name": "Android", "category": "Platforms & Tooling", "accent": "#3DDC84"},
+    "git": {"name": "Git", "category": "Platforms & Tooling", "accent": "#F05032"},
+    "github": {"name": "GitHub", "category": "Platforms & Tooling", "accent": "#E2E8F0"},
+    "linux": {"name": "Linux", "category": "Platforms & Tooling", "accent": "#FCC624"},
 }
 
 
-def generate_static_svg(key: str, data: dict) -> str:
-    elements_xml = []
-    for elem in data["elements"]:
-        etype = elem[0]
-        if etype == "path":
-            elements_xml.append(f'  <path d="{elem[1]}" />')
-        elif etype == "circle":
-            cx, cy, r = elem[1]
-            elements_xml.append(f'  <circle cx="{cx}" cy="{cy}" r="{r}" />')
-        elif etype == "ellipse":
-            cx, cy, rx, ry, deg = elem[1]
-            rot = f' transform="rotate({deg} {cx} {cy})"' if deg != 0 else ""
-            elements_xml.append(f'  <ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"{rot} />')
-
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" '
-        f'fill="none" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" '
-        f'stroke-linejoin="round" aria-label="{data["name"]}">\n'
-        + "\n".join(elements_xml)
-        + "\n</svg>"
-    )
-
-
 def generate_animated_svg(key: str, data: dict, delay_ms: int = 0) -> str:
+    """Wrap the real official SVG logo from assets/icons/static/{key}.svg
+    inside an animated dark-tactical crest badge."""
+    static_path = os.path.join("assets", "icons", "static", f"{key}.svg")
+    with open(static_path, "r", encoding="utf-8") as f:
+        raw_svg = f.read().strip()
+
+    # Strip any XML preamble and rewrite outer <svg ...> to nest cleanly at 38x38
+    raw_svg = re.sub(r"<\?xml[^>]*\?>\s*", "", raw_svg)
+    if key in ("express", "github"):
+        raw_svg = raw_svg.replace("#94A3B8", "#F5F5F7")
+
+    m = re.match(r"<svg\b([^>]*)>(.*)</svg>\s*$", raw_svg, flags=re.DOTALL)
+    if not m:
+        raise ValueError(f"Invalid SVG structure in {static_path}")
+    attrs_str, inner_xml = m.group(1), m.group(2)
+
+    vb_m = re.search(r'viewBox="([^"]+)"', attrs_str)
+    viewbox = vb_m.group(1) if vb_m else "0 0 128 128"
+    fill_m = re.search(r'\bfill="([^"]+)"', attrs_str)
+    extra_fill = f' fill="{fill_m.group(1)}"' if fill_m else ""
+
+    accent = data.get("accent", "#2F80ED")
     delay_s = delay_ms / 1000.0
-    bg_xml = []
-    anim_xml = []
+    uid = re.sub(r"[^a-zA-Z0-9]", "", key)
 
-    for i, elem in enumerate(data["elements"]):
-        elem_delay = delay_s + (i * 0.08)
-        elem_delay_ms = int(elem_delay * 1000)
-        etype = elem[0]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-label="{data["name"]}">
+  <defs>
+    <clipPath id="tileClip_{uid}">
+      <rect x="1.5" y="1.5" width="61" height="61" rx="14" />
+    </clipPath>
+    <radialGradient id="tileBg_{uid}" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#1B2232" />
+      <stop offset="100%" stop-color="#0D1119" />
+    </radialGradient>
+    <linearGradient id="tileSheen_{uid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
 
-        if etype == "path":
-            attrs = f'path d="{elem[1]}"'
-        elif etype == "circle":
-            cx, cy, r = elem[1]
-            attrs = f'circle cx="{cx}" cy="{cy}" r="{r}"'
-        elif etype == "ellipse":
-            cx, cy, rx, ry, deg = elem[1]
-            rot = f' transform="rotate({deg} {cx} {cy})"' if deg != 0 else ""
-            attrs = f'ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"{rot}'
-        else:
-            continue
+  <!-- Tactical Dark Crest Tile -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="url(#tileBg_{uid})" stroke="#242C3D" stroke-width="1.2" />
 
-        tag = attrs.split(" ", 1)[0]
-        bg_xml.append(f'    <{attrs} class="blueprint-bg" />')
-        anim_xml.append(
-            f"""    <{attrs} class="blueprint-draw" pathLength="100">
-      <animate attributeName="stroke-dashoffset" values="0; 0; 100; 0; 0" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="{elem_delay:.2f}s" />
-      <animate attributeName="opacity" values="0.95; 1; 0.35; 1; 0.95" keyTimes="0; 0.55; 0.68; 0.90; 1" dur="4.6s" repeatCount="indefinite" begin="{elem_delay:.2f}s" />
-      <animate attributeName="stroke" values="#2F80ED; #38BDF8; #2F80ED; #10B981; #2F80ED" keyTimes="0; 0.35; 0.6; 0.85; 1" dur="4.6s" repeatCount="indefinite" begin="{elem_delay:.2f}s" />
-    </{tag}>"""
-        )
+  <!-- Subtle Animated Accent Rim & Corner Brackets -->
+  <path d="M 7 15 V 9 C 7 7.9 7.9 7 9 7 H 15" stroke="{accent}" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.7">
+    <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="3.6s" begin="{delay_s:.2f}s" repeatCount="indefinite" />
+  </path>
+  <path d="M 57 49 V 55 C 57 56.1 56.1 57 55 57 H 49" stroke="{accent}" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.7">
+    <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="3.6s" begin="{delay_s:.2f}s" repeatCount="indefinite" />
+  </path>
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#2F80ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="{data["name"]}">
-  <style>
-    .blueprint-bg {{
-      stroke: #2F80ED;
-      opacity: 0.35;
-      stroke-width: 1.8;
-    }}
-    .blueprint-draw {{
-      stroke: #38BDF8;
-      stroke-width: 2.1;
-      stroke-dasharray: 100;
-      stroke-dashoffset: 0;
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .blueprint-bg {{ display: none; }}
-      .blueprint-draw {{ stroke: #2F80ED; stroke-dashoffset: 0; opacity: 1; }}
-    }}
-  </style>
-  <g class="blueprint-base">
-{chr(10).join(bg_xml)}
-  </g>
-  <g class="blueprint-active">
-{chr(10).join(anim_xml)}
+  <!-- Official Brand Vector Logo -->
+  <svg x="13" y="11" width="38" height="38" viewBox="{viewbox}"{extra_fill}>
+    {inner_xml}
+  </svg>
+
+  <!-- Bottom Tactical Status Accent Bar -->
+  <rect x="23" y="55.5" width="18" height="2" rx="1" fill="{accent}" fill-opacity="0.75">
+    <animate attributeName="fill-opacity" values="0.4;1;0.4" dur="3.2s" begin="{delay_s:.2f}s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Diagonal Floodlight Glass Sheen -->
+  <g clip-path="url(#tileClip_{uid})">
+    <rect x="-42" y="-10" width="24" height="90" transform="rotate(24 32 32)" fill="url(#tileSheen_{uid})">
+      <animate attributeName="x" values="-48;96" dur="5.2s" begin="{delay_s:.2f}s" repeatCount="indefinite" />
+    </rect>
   </g>
 </svg>"""
 
@@ -1485,14 +1317,12 @@ def main() -> None:
     os.makedirs("assets/cards", exist_ok=True)
     os.makedirs("assets/activity", exist_ok=True)
 
-    # 1. Tech Icons (Static + Animated)
+    # 1. Animated Tactical Crest Tech Icons (wrapping official Devicon SVGs in assets/icons/static)
     for idx, (key, data) in enumerate(ICONS_DATA.items()):
-        with open(f"assets/icons/static/{key}.svg", "w", encoding="utf-8") as f:
-            f.write(generate_static_svg(key, data))
-        delay_ms = (idx % 4) * 120
+        delay_ms = (idx % 5) * 280
         with open(f"assets/icons/animated/{key}.svg", "w", encoding="utf-8") as f:
             f.write(generate_animated_svg(key, data, delay_ms=delay_ms))
-    print(f"Generated {len(ICONS_DATA)} static & animated tech icons.")
+    print(f"Generated {len(ICONS_DATA)} animated real-brand crest icons.")
 
     # 2. Hero Banner & Pitch Divider
     with open("assets/branding/hero_header.svg", "w", encoding="utf-8") as f:
