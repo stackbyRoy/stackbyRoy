@@ -239,7 +239,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Auth / Realtime</kbd>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/postgresql.svg" width="44" height="44" alt="PostgreSQL" /><br/>
+      <img src="./assets/icons/animated/postgresql.svg" width="52" height="52" alt="PostgreSQL" /><br/>
       <sub><b>PostgreSQL</b></sub><br/>
       <kbd>PLpgSQL / RLS</kbd>
     </td>
