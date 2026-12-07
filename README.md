@@ -193,7 +193,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Systems / DSA</kbd>
     </td>
     <td align="center" width="20%">
-      <img src="./assets/icons/animated/javascript.svg" width="44" height="44" alt="JavaScript" /><br/>
+      <img src="./assets/icons/animated/javascript.svg" width="52" height="52" alt="JavaScript" /><br/>
       <sub><b>JavaScript</b></sub><br/>
       <kbd>ES6+ / Web</kbd>
     </td>
