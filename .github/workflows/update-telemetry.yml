@@ -2,8 +2,11 @@ name: Refresh Pitch Telemetry
 
 on:
   schedule:
-    - cron: "0 0 * * 0"
+    - cron: "0 */4 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/generate_assets.py"
 
 permissions:
   contents: write
@@ -29,8 +32,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/
+          git add assets/activity/ assets/branding/hero_header.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh pitch heatmap and language share telemetry"
+            git commit -m "chore(telemetry): auto-refresh pitch hit map, streaks, and language share"
             git push
           fi
