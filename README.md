@@ -165,7 +165,7 @@ Shipped products and active builds engineered around real friction points.
 
 ### `03` / STARTING XI &amp; SQUAD STACK
 
-Unified geometric outline icons with tactical blueprint stroke-draw animations across every position in the stack.
+Official technology logos framed inside dark animated matchday crests across every position in the stack.
 
 <br/>
 
