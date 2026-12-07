@@ -244,7 +244,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>PLpgSQL / RLS</kbd>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/nodejs.svg" width="44" height="44" alt="Node.js" /><br/>
+      <img src="./assets/icons/animated/nodejs.svg" width="52" height="52" alt="Node.js" /><br/>
       <sub><b>Node.js</b></sub><br/>
       <kbd>Runtime Engine</kbd>
     </td>
