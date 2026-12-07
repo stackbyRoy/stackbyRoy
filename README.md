@@ -234,7 +234,7 @@ Official technology logos framed inside dark animated matchday crests across eve
 <table width="100%" align="center">
   <tr>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/supabase.svg" width="44" height="44" alt="Supabase" /><br/>
+      <img src="./assets/icons/animated/supabase.svg" width="52" height="52" alt="Supabase" /><br/>
       <sub><b>Supabase</b></sub><br/>
       <kbd>Auth / Realtime</kbd>
     </td>
