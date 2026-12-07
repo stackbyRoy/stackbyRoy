@@ -272,7 +272,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Version Control</kbd>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/github.svg" width="44" height="44" alt="GitHub" /><br/>
+      <img src="./assets/icons/animated/github.svg" width="52" height="52" alt="GitHub" /><br/>
       <sub><b>GitHub</b></sub><br/>
       <kbd>Workflows &amp; CI</kbd>
     </td>
