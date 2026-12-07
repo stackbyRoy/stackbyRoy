@@ -178,7 +178,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Android / Primary</kbd>
     </td>
     <td align="center" width="20%">
-      <img src="./assets/icons/animated/typescript.svg" width="44" height="44" alt="TypeScript" /><br/>
+      <img src="./assets/icons/animated/typescript.svg" width="52" height="52" alt="TypeScript" /><br/>
       <sub><b>TypeScript</b></sub><br/>
       <kbd>Web Portal</kbd>
     </td>
