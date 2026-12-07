@@ -249,7 +249,7 @@ Official technology logos framed inside dark animated matchday crests across eve
       <kbd>Runtime Engine</kbd>
     </td>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/express.svg" width="44" height="44" alt="Express" /><br/>
+      <img src="./assets/icons/animated/express.svg" width="52" height="52" alt="Express" /><br/>
       <sub><b>Express</b></sub><br/>
       <kbd>API Services</kbd>
     </td>
