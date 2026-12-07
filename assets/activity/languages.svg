@@ -1,46 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 180" width="100%" height="180" fill="none">
-  <rect x="1" y="1" width="418" height="178" rx="8" fill="#131317" stroke="#222226" stroke-width="1" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 245" width="100%" height="245" fill="none">
+  <defs>
+    <linearGradient id="langBg" x1="0" y1="0" x2="430" y2="245" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#11141C" />
+      <stop offset="100%" stop-color="#0B0D13" />
+    </linearGradient>
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="possClip">
+      <rect x="22" y="68" width="386" height="10" rx="5" />
+    </clipPath>
+  </defs>
 
-  <g transform="translate(20, 24)">
-    <text x="0" y="0" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="10" font-weight="600" letter-spacing="1">SYSTEM METRICS / STACK</text>
-    <text x="0" y="24" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="15" font-weight="600">Core Language Distribution</text>
+  <rect x="1" y="1" width="428" height="243" rx="8" fill="url(#langBg)" stroke="#222630" stroke-width="1" />
+
+  <g transform="translate(22, 26)">
+    <text x="0" y="0" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="1.1">POSSESSION SPLIT // 7 ORIGINAL REPOS</text>
+    <text x="0" y="22" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="15.5" font-weight="700">Latest Language Share</text>
   </g>
 
-  <!-- Progress bar composite: total width 380 -->
-  <g transform="translate(20, 68)">
-    <!-- Background track -->
-    <rect x="0" y="0" width="380" height="8" rx="4" fill="#1A1A22" />
-    <!-- Kotlin segment (Blue) ~69% (262px) -->
-    <rect x="0" y="0" width="262" height="8" rx="4" fill="#2F80ED" />
-    <!-- TypeScript segment (Cyan) ~11.5% (44px) -->
-    <rect x="264" y="0" width="44" height="8" rx="0" fill="#38BDF8" />
-    <!-- PostgreSQL / SQL segment (Indigo) ~6.1% (23px) -->
-    <rect x="310" y="0" width="23" height="8" rx="0" fill="#818CF8" />
-    <!-- Web & Python segment (Muted Slate) ~13.4% (45px) -->
-    <rect x="335" y="0" width="45" height="8" rx="4" fill="#515155" />
+  <!-- Possession Split Track -->
+  <rect x="22" y="68" width="386" height="10" rx="5" fill="#181E29" />
+  <g clip-path="url(#possClip)">
+    <rect x="22.0" y="68" width="241.9" height="10" rx="3" fill="#2F80ED">
+      <animate attributeName="fill-opacity" values="0.92;1;0.92" dur="3.4s" begin="0.00s" repeatCount="indefinite" />
+    </rect>
+    <rect x="265.9" y="68" width="59.3" height="10" fill="#38BDF8">
+      <animate attributeName="fill-opacity" values="0.92;1;0.92" dur="3.4s" begin="0.25s" repeatCount="indefinite" />
+    </rect>
+    <rect x="327.3" y="68" width="40.4" height="10" fill="#10B981">
+      <animate attributeName="fill-opacity" values="0.92;1;0.92" dur="3.4s" begin="0.50s" repeatCount="indefinite" />
+    </rect>
+    <rect x="369.7" y="68" width="21.5" height="10" fill="#818CF8">
+      <animate attributeName="fill-opacity" values="0.92;1;0.92" dur="3.4s" begin="0.75s" repeatCount="indefinite" />
+    </rect>
+    <rect x="393.3" y="68" width="14.7" height="10" rx="3" fill="#F59E0B">
+      <animate attributeName="fill-opacity" values="0.92;1;0.92" dur="3.4s" begin="1.00s" repeatCount="indefinite" />
+    </rect>
+    <rect x="-80" y="68" width="80" height="10" fill="url(#sheenGrad)">
+      <animate attributeName="x" values="-80;440" dur="3.8s" repeatCount="indefinite" />
+    </rect>
   </g>
 
-  <!-- Legend 2x2 grid -->
-  <g transform="translate(20, 102)" font-family="'Geist Mono', monospace" font-size="11">
-    <!-- Kotlin -->
-    <circle cx="4" cy="5" r="4" fill="#2F80ED" />
-    <text x="16" y="9" fill="#F5F5F7">Kotlin <tspan fill="#86868B">69.0% (Annota · BracketX)</tspan></text>
-
-    <!-- TypeScript -->
-    <circle cx="214" cy="5" r="4" fill="#38BDF8" />
-    <text x="226" y="9" fill="#F5F5F7">TypeScript <tspan fill="#86868B">11.5% (Web Portal)</tspan></text>
-
-    <!-- PostgreSQL / SQL -->
-    <circle cx="4" cy="31" r="4" fill="#818CF8" />
-    <text x="16" y="35" fill="#F5F5F7">PostgreSQL <tspan fill="#86868B">6.1% (RLS &amp; Schema)</tspan></text>
-
-    <!-- Web & Python -->
-    <circle cx="214" cy="31" r="4" fill="#515155" />
-    <text x="226" y="35" fill="#F5F5F7">Web &amp; Python <tspan fill="#86868B">13.4% (UI &amp; Scripts)</tspan></text>
+  <!-- Language Rows -->
+  <g transform="translate(22, 102)">
+    <circle cx="4" cy="-3.5" r="3.5" fill="#2F80ED" />
+    <text x="15" y="0" fill="#F5F5F7" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">Kotlin</text>
+    <rect x="108" y="-7" width="124" height="6" rx="3" fill="#181E2A" />
+    <rect x="108" y="-7" width="79.4" height="6" rx="3" fill="#2F80ED">
+      <animate attributeName="fill-opacity" values="0.88;1;0.88" dur="3.2s" begin="0.00s" repeatCount="indefinite" />
+    </rect>
+    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">64.0%</text>
+    <text x="386" y="0" text-anchor="end" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">ArrowJam +2</text>
+  </g>
+  <g transform="translate(22, 126)">
+    <circle cx="4" cy="-3.5" r="3.5" fill="#38BDF8" />
+    <text x="15" y="0" fill="#F5F5F7" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">TypeScript</text>
+    <rect x="108" y="-7" width="124" height="6" rx="3" fill="#181E2A" />
+    <rect x="108" y="-7" width="19.5" height="6" rx="3" fill="#38BDF8">
+      <animate attributeName="fill-opacity" values="0.88;1;0.88" dur="3.2s" begin="0.20s" repeatCount="indefinite" />
+    </rect>
+    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">15.7%</text>
+    <text x="386" y="0" text-anchor="end" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">BracketX Web</text>
+  </g>
+  <g transform="translate(22, 150)">
+    <circle cx="4" cy="-3.5" r="3.5" fill="#10B981" />
+    <text x="15" y="0" fill="#F5F5F7" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">Web Stack</text>
+    <rect x="108" y="-7" width="124" height="6" rx="3" fill="#181E2A" />
+    <rect x="108" y="-7" width="13.3" height="6" rx="3" fill="#10B981">
+      <animate attributeName="fill-opacity" values="0.88;1;0.88" dur="3.2s" begin="0.40s" repeatCount="indefinite" />
+    </rect>
+    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">10.7%</text>
+    <text x="386" y="0" text-anchor="end" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">Portfolio UI</text>
+  </g>
+  <g transform="translate(22, 174)">
+    <circle cx="4" cy="-3.5" r="3.5" fill="#818CF8" />
+    <text x="15" y="0" fill="#F5F5F7" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">PLpgSQL</text>
+    <rect x="108" y="-7" width="124" height="6" rx="3" fill="#181E2A" />
+    <rect x="108" y="-7" width="7.1" height="6" rx="3" fill="#818CF8">
+      <animate attributeName="fill-opacity" values="0.88;1;0.88" dur="3.2s" begin="0.60s" repeatCount="indefinite" />
+    </rect>
+    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">5.7%</text>
+    <text x="386" y="0" text-anchor="end" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">Supabase RLS</text>
+  </g>
+  <g transform="translate(22, 198)">
+    <circle cx="4" cy="-3.5" r="3.5" fill="#F59E0B" />
+    <text x="15" y="0" fill="#F5F5F7" font-family="'Geist Mono', monospace" font-size="10" font-weight="600">Python</text>
+    <rect x="108" y="-7" width="124" height="6" rx="3" fill="#181E2A" />
+    <rect x="108" y="-7" width="5.0" height="6" rx="3" fill="#F59E0B">
+      <animate attributeName="fill-opacity" values="0.88;1;0.88" dur="3.2s" begin="0.80s" repeatCount="indefinite" />
+    </rect>
+    <text x="242" y="0" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600">3.9%</text>
+    <text x="386" y="0" text-anchor="end" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">MinimalPlayer</text>
   </g>
 
-  <!-- Bottom timestamp / source -->
-  <g transform="translate(20, 162)">
-    <text x="0" y="0" fill="#3E3E46" font-family="'Geist Mono', monospace" font-size="9">METRIC::GITHUB_SRC_ANALYSIS · 8 PUBLIC REPOS</text>
+  <!-- Footer -->
+  <g transform="translate(22, 228)">
+    <text x="0" y="0" fill="#525866" font-family="'Geist Mono', monospace" font-size="8.5">METRIC::GITHUB_API · 1.39 MB ANALYZED (EXCL. FORKS)</text>
   </g>
 </svg>
