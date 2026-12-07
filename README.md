@@ -1,8 +1,8 @@
 <div align="center">
 
-<!-- HERO BRANDING BANNER -->
+<!-- FLOODLIGHT TACTICAL HERO BANNER -->
 <a href="https://swarnendu-roy-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
-  <img src="./assets/branding/hero_header.svg" width="100%" alt="Swarnendu Roy - Software Developer Engineering Profile" />
+  <img src="./assets/branding/hero_header.svg" width="100%" alt="Swarnendu Roy - Tactical Engineering Profile" />
 </a>
 
 <br/><br/>
@@ -20,49 +20,109 @@
 
 <br/>
 
-<img src="./assets/branding/divider.svg" width="100%" alt="Divider" />
+<img src="./assets/branding/divider.svg" width="100%" alt="Halfway Line Divider" />
 
-### `01` / ABOUT
+### `01` / PLAYER PROFILE
 
-I am a Computer Science & Engineering student at the **Government College of Engineering and Leather Technology** in Kolkata, India.
+Computer Science &amp; Engineering undergraduate at the **Government College of Engineering and Leather Technology** in Kolkata, India.
 
-I approach software engineering with a product builder's mindset: **building real things that solve concrete problems, without unnecessary complexity or empty ceremony.**
+I treat software engineering like possession football: **purposeful movement, clean structure, and decisive execution without wasted touches or empty ceremony.**
 
-Rather than chasing technology collecting or building surface-level demos, I focus on building reliable systems, thoughtful user interfaces, and practical software with clean architecture and deliberate restraint.
+Instead of collecting frameworks for show, I focus on shipping reliable mobile and web products—from automated tournament engines and puzzle mechanics to offline-first native Android tools.
 
 ```text
-IDENTITY   : Software Developer & Product Builder
-LOCATION   : Kolkata, India [22.5726° N, 88.3639° E]
-EDUCATION  : B.Tech in Computer Science & Engineering — GCELT
-THESIS     : Building > Talking about building
+PLAYER     : Swarnendu Roy (#10 · Playmaker)
+CLUB       : GCELT — B.Tech in Computer Science & Engineering
+HOME GROUND: Kolkata, India [22.5726° N, 88.3639° E]
+PLAYSTYLE  : Mobile-First Architecture · Full-Stack Systems · Clean UI
+THESIS     : Shipped code > Promises on paper
 ```
 
 <br/>
 
-<img src="./assets/branding/divider.svg" width="100%" alt="Divider" />
+<img src="./assets/branding/divider.svg" width="100%" alt="Halfway Line Divider" />
 
-### `02` / SELECTED WORK
+### `02` / MATCHDAY FIXTURES (SELECTED WORK)
 
-Flagship and primary software projects engineered from real friction points.
+Shipped products and active builds engineered around real friction points.
 
 <br/>
 
-<!-- PROJECT 01: ANNOTA (FLAGSHIP) -->
+<!-- PROJECT 01: BRACKETX -->
+<table width="100%" style="border-collapse: collapse;">
+  <tr>
+    <td>
+      <a href="https://github.com/stackbyRoy/BracketX">
+        <img src="./assets/cards/bracketx_card.svg" width="100%" alt="01 / BRACKETX - Mobile-First Tournament Platform" />
+      </a>
+      <br/><br/>
+      <h4>01 — BRACKETX &nbsp;<code>TOURNAMENT ENGINE</code></h4>
+      <p>
+        A mobile-first tournament management platform built for organizing competitive brackets with automated draws, deterministic seeding, live standings, and real-time match progression.
+      </p>
+      <ul>
+        <li><b>Automated Draw Engine:</b> Single-elimination, double-elimination, and round-robin bracket generation with automatic progression.</li>
+        <li><b>Android &amp; Spectator Web Portal:</b> Native Jetpack Compose mobile app paired with a live TypeScript/React web bracket viewer.</li>
+        <li><b>Real-Time Sync:</b> Powered by Supabase and PostgreSQL with Row Level Security (RLS) policies for instant score updates.</li>
+      </ul>
+      <p>
+        <b>Tech Stack:</b> &nbsp;<code>Kotlin</code> &nbsp;·&nbsp; <code>Jetpack Compose</code> &nbsp;·&nbsp; <code>TypeScript / React</code> &nbsp;·&nbsp; <code>Supabase (PLpgSQL)</code>
+      </p>
+      <p>
+        <a href="https://bracketx.vercel.app/"><b>Live Web Portal ↗</b></a> &nbsp;&nbsp;·&nbsp;&nbsp;
+        <a href="https://github.com/stackbyRoy/BracketX"><b>View Repository on GitHub →</b></a>
+      </p>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<!-- PROJECT 02: ARROW JAM -->
+<table width="100%" style="border-collapse: collapse;">
+  <tr>
+    <td>
+      <a href="https://github.com/stackbyRoy/ArrowJam">
+        <img src="./assets/cards/arrowjam_card.svg" width="100%" alt="02 / ARROW JAM - Native Android Spatial Puzzle Game" />
+      </a>
+      <br/><br/>
+      <h4>02 — ARROW JAM &nbsp;<code>LATEST SIGNING</code></h4>
+      <p>
+        A tactile spatial puzzle game engineered natively in Kotlin and Jetpack Compose where players untangle interlocking arrow grids with raycasted collision physics.
+      </p>
+      <ul>
+        <li><b>Procedural Level Generator:</b> Backward-construction puzzle engine guaranteeing solvability across 100+ expanding milestone levels.</li>
+        <li><b>Synthesized Real-Time Audio:</b> Zero-asset procedural PCM audio generation via Android <code>AudioTrack</code> paired with calibrated micro-haptics.</li>
+        <li><b>Adaptive Canvas UI:</b> Responsive layout supporting both portrait phones and two-pane widescreen tablets.</li>
+      </ul>
+      <p>
+        <b>Tech Stack:</b> &nbsp;<code>Kotlin 2.0+</code> &nbsp;·&nbsp; <code>Jetpack Compose</code> &nbsp;·&nbsp; <code>StateFlow / Coroutines</code> &nbsp;·&nbsp; <code>SQLite</code>
+      </p>
+      <p>
+        <a href="https://github.com/stackbyRoy/ArrowJam"><b>View Repository on GitHub →</b></a>
+      </p>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<!-- PROJECT 03: ANNOTA -->
 <table width="100%" style="border-collapse: collapse;">
   <tr>
     <td>
       <a href="https://github.com/stackbyRoy/annota">
-        <img src="./assets/cards/annota_card.svg" width="100%" alt="01 / ANNOTA - Offline-first Android PDF Reading Workspace" />
+        <img src="./assets/cards/annota_card.svg" width="100%" alt="03 / ANNOTA - Offline-first Android PDF Workspace" />
       </a>
       <br/><br/>
-      <h4>01 — ANNOTA &nbsp;<code>FLAGSHIP PRODUCT</code></h4>
+      <h4>03 — ANNOTA &nbsp;<code>FLAGSHIP PRODUCT</code></h4>
       <p>
-        A focused, offline-first Android PDF reading and annotation workspace designed around the reading experience rather than document management.
+        A distraction-free, offline-first Android PDF reading and annotation workspace designed around the document itself rather than bloated dashboards.
       </p>
       <ul>
-        <li><b>PDF is the Hero:</b> An uncluttered reading workspace rather than a bloated productivity dashboard.</li>
-        <li><b>Non-Destructive Storage:</b> The original PDF file remains completely untouched; highlights, annotations, and marginal notes are stored independently in an indexed database.</li>
-        <li><b>Offline-First Architecture:</b> Zero external server dependency, immediate local responsiveness, and private by design.</li>
+        <li><b>PDF is the Hero:</b> High-performance rendering via Android's native <code>PdfRenderer</code> with smooth zoom and continuous scroll.</li>
+        <li><b>Non-Destructive Vector Storage:</b> Original PDFs stay untouched while highlights and strokes live cleanly in an indexed local Room database.</li>
+        <li><b>Offline-First by Design:</b> Zero external server dependency and immediate local responsiveness.</li>
       </ul>
       <p>
         <b>Tech Stack:</b> &nbsp;<code>Kotlin</code> &nbsp;·&nbsp; <code>Android SDK</code> &nbsp;·&nbsp; <code>Room DB</code> &nbsp;·&nbsp; <code>Coroutines</code>
@@ -76,47 +136,17 @@ Flagship and primary software projects engineered from real friction points.
 
 <br/>
 
-<!-- PROJECT 02: BRACKETX -->
-<table width="100%" style="border-collapse: collapse;">
-  <tr>
-    <td>
-      <a href="https://github.com/stackbyRoy/BracketX">
-        <img src="./assets/cards/bracketx_card.svg" width="100%" alt="02 / BRACKETX - Mobile-First Tournament Management Platform" />
-      </a>
-      <br/><br/>
-      <h4>02 — BRACKETX &nbsp;<code>TOURNAMENT PLATFORM</code></h4>
-      <p>
-        A mobile-first tournament management platform engineered for creating, organizing, and running gaming tournaments with automated draws, brackets, standings, and match progression.
-      </p>
-      <ul>
-        <li><b>Automated Draw Engine:</b> Instant generation of single-elimination, double-elimination, and round-robin brackets with deterministic seeding and automatic progression.</li>
-        <li><b>Mobile Client &amp; Web Portal:</b> Modern Android client built with Jetpack Compose paired with a responsive web portal for live tournament spectator brackets.</li>
-        <li><b>Real-Time Architecture:</b> Powered by Supabase and PostgreSQL with Row Level Security (RLS) policies and instant match result synchronization.</li>
-      </ul>
-      <p>
-        <b>Tech Stack:</b> &nbsp;<code>Kotlin</code> &nbsp;·&nbsp; <code>Jetpack Compose</code> &nbsp;·&nbsp; <code>Supabase (PostgreSQL)</code> &nbsp;·&nbsp; <code>TypeScript / React</code>
-      </p>
-      <p>
-        <a href="https://bracketx.vercel.app/"><b>Live Web Portal ↗</b></a> &nbsp;&nbsp;·&nbsp;&nbsp;
-        <a href="https://github.com/stackbyRoy/BracketX"><b>View Repository on GitHub →</b></a>
-      </p>
-    </td>
-  </tr>
-</table>
-
-<br/>
-
-<!-- PROJECT 03: PORTFOLIO -->
+<!-- PROJECT 04: PORTFOLIO -->
 <table width="100%" style="border-collapse: collapse;">
   <tr>
     <td>
       <a href="https://swarnendu-roy-portfolio.vercel.app/">
-        <img src="./assets/cards/portfolio_card.svg" width="100%" alt="03 / SWARNENDU ROY PORTFOLIO" />
+        <img src="./assets/cards/portfolio_card.svg" width="100%" alt="04 / SWARNENDU ROY PORTFOLIO" />
       </a>
       <br/><br/>
-      <h4>03 — SWARNENDU ROY PORTFOLIO</h4>
+      <h4>04 — SWARNENDU ROY PORTFOLIO &nbsp;<code>WEB MANIFESTO</code></h4>
       <p>
-        Personal engineering portfolio and visual manifesto. Built entirely with vanilla web standards to demonstrate layout craftsmanship, dark-mode design token architecture, and smooth user feedback without framework overhead.
+        Personal engineering portfolio built with vanilla web standards to showcase layout precision, dark-mode design tokens, and responsive feedback without framework overhead.
       </p>
       <p>
         <b>Tech Stack:</b> &nbsp;<code>HTML5</code> &nbsp;·&nbsp; <code>Vanilla CSS</code> &nbsp;·&nbsp; <code>JavaScript (ES6+)</code>
@@ -131,91 +161,111 @@ Flagship and primary software projects engineered from real friction points.
 
 <br/>
 
-<img src="./assets/branding/divider.svg" width="100%" alt="Divider" />
+<img src="./assets/branding/divider.svg" width="100%" alt="Halfway Line Divider" />
 
-### `03` / TECHNOLOGIES
+### `03` / STARTING XI &amp; SQUAD STACK
 
-A unified geometric outline icon family with technical blueprint stroke-draw animation. No colored badges or inconsistent shapes.
+Unified geometric outline icons with tactical blueprint stroke-draw animations across every position in the stack.
 
 <br/>
 
-#### Languages
+#### Attack — Core Languages
 <table width="100%" align="center">
   <tr>
-    <td align="center" width="25%">
-      <img src="./assets/icons/animated/cpp.svg" width="44" height="44" alt="C++" /><br/>
-      <sub><b>C++</b></sub><br/>
-      <kbd>Systems / Core</kbd>
-    </td>
-    <td align="center" width="25%">
-      <img src="./assets/icons/animated/python.svg" width="44" height="44" alt="Python" /><br/>
-      <sub><b>Python</b></sub><br/>
-      <kbd>Desktop / Scripting</kbd>
-    </td>
-    <td align="center" width="25%">
+    <td align="center" width="20%">
       <img src="./assets/icons/animated/kotlin.svg" width="44" height="44" alt="Kotlin" /><br/>
       <sub><b>Kotlin</b></sub><br/>
-      <kbd>Android Native</kbd>
+      <kbd>Android / Primary</kbd>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="20%">
+      <img src="./assets/icons/animated/typescript.svg" width="44" height="44" alt="TypeScript" /><br/>
+      <sub><b>TypeScript</b></sub><br/>
+      <kbd>Web Portal</kbd>
+    </td>
+    <td align="center" width="20%">
+      <img src="./assets/icons/animated/python.svg" width="44" height="44" alt="Python" /><br/>
+      <sub><b>Python</b></sub><br/>
+      <kbd>Desktop / Scripts</kbd>
+    </td>
+    <td align="center" width="20%">
+      <img src="./assets/icons/animated/cpp.svg" width="44" height="44" alt="C++" /><br/>
+      <sub><b>C++</b></sub><br/>
+      <kbd>Systems / DSA</kbd>
+    </td>
+    <td align="center" width="20%">
       <img src="./assets/icons/animated/javascript.svg" width="44" height="44" alt="JavaScript" /><br/>
       <sub><b>JavaScript</b></sub><br/>
-      <kbd>Web / Full-Stack</kbd>
+      <kbd>ES6+ / Web</kbd>
     </td>
   </tr>
 </table>
 
 <br/>
 
-#### Frontend
+#### Midfield — UI &amp; Frontend
 <table width="100%" align="center">
   <tr>
-    <td align="center" width="33.3%">
+    <td align="center" width="25%">
+      <img src="./assets/icons/animated/compose.svg" width="44" height="44" alt="Jetpack Compose" /><br/>
+      <sub><b>Compose</b></sub><br/>
+      <kbd>Declarative Android</kbd>
+    </td>
+    <td align="center" width="25%">
       <img src="./assets/icons/animated/react.svg" width="44" height="44" alt="React" /><br/>
       <sub><b>React</b></sub><br/>
       <kbd>Component Systems</kbd>
     </td>
-    <td align="center" width="33.3%">
-      <img src="./assets/icons/animated/html.svg" width="44" height="44" alt="HTML" /><br/>
+    <td align="center" width="25%">
+      <img src="./assets/icons/animated/html.svg" width="44" height="44" alt="HTML5" /><br/>
       <sub><b>HTML5</b></sub><br/>
       <kbd>Semantic Structure</kbd>
     </td>
-    <td align="center" width="33.3%">
-      <img src="./assets/icons/animated/css.svg" width="44" height="44" alt="CSS" /><br/>
+    <td align="center" width="25%">
+      <img src="./assets/icons/animated/css.svg" width="44" height="44" alt="CSS3" /><br/>
       <sub><b>CSS3</b></sub><br/>
-      <kbd>Design Tokens &amp; Layout</kbd>
+      <kbd>Design Tokens</kbd>
     </td>
   </tr>
 </table>
 
 <br/>
 
-#### Backend
+#### Defense — Backend &amp; Data
 <table width="100%" align="center">
   <tr>
-    <td align="center" width="33.3%">
+    <td align="center" width="25%">
+      <img src="./assets/icons/animated/supabase.svg" width="44" height="44" alt="Supabase" /><br/>
+      <sub><b>Supabase</b></sub><br/>
+      <kbd>Auth / Realtime</kbd>
+    </td>
+    <td align="center" width="25%">
+      <img src="./assets/icons/animated/postgresql.svg" width="44" height="44" alt="PostgreSQL" /><br/>
+      <sub><b>PostgreSQL</b></sub><br/>
+      <kbd>PLpgSQL / RLS</kbd>
+    </td>
+    <td align="center" width="25%">
       <img src="./assets/icons/animated/nodejs.svg" width="44" height="44" alt="Node.js" /><br/>
       <sub><b>Node.js</b></sub><br/>
       <kbd>Runtime Engine</kbd>
     </td>
-    <td align="center" width="33.3%">
+    <td align="center" width="25%">
       <img src="./assets/icons/animated/express.svg" width="44" height="44" alt="Express" /><br/>
       <sub><b>Express</b></sub><br/>
       <kbd>API Services</kbd>
-    </td>
-    <td align="center" width="33.3%">
-      <img src="./assets/icons/animated/postgresql.svg" width="44" height="44" alt="PostgreSQL" /><br/>
-      <sub><b>PostgreSQL</b></sub><br/>
-      <kbd>Relational DB</kbd>
     </td>
   </tr>
 </table>
 
 <br/>
 
-#### Tools &amp; Platforms
+#### Training Ground — Platforms &amp; Tooling
 <table width="100%" align="center">
   <tr>
+    <td align="center" width="25%">
+      <img src="./assets/icons/animated/android.svg" width="44" height="44" alt="Android" /><br/>
+      <sub><b>Android</b></sub><br/>
+      <kbd>Mobile SDK</kbd>
+    </td>
     <td align="center" width="25%">
       <img src="./assets/icons/animated/git.svg" width="44" height="44" alt="Git" /><br/>
       <sub><b>Git</b></sub><br/>
@@ -224,12 +274,7 @@ A unified geometric outline icon family with technical blueprint stroke-draw ani
     <td align="center" width="25%">
       <img src="./assets/icons/animated/github.svg" width="44" height="44" alt="GitHub" /><br/>
       <sub><b>GitHub</b></sub><br/>
-      <kbd>Collaboration &amp; CI</kbd>
-    </td>
-    <td align="center" width="25%">
-      <img src="./assets/icons/animated/android.svg" width="44" height="44" alt="Android" /><br/>
-      <sub><b>Android</b></sub><br/>
-      <kbd>Mobile Platform</kbd>
+      <kbd>Workflows &amp; CI</kbd>
     </td>
     <td align="center" width="25%">
       <img src="./assets/icons/animated/linux.svg" width="44" height="44" alt="Linux" /><br/>
@@ -241,21 +286,27 @@ A unified geometric outline icon family with technical blueprint stroke-draw ani
 
 <br/>
 
-<img src="./assets/branding/divider.svg" width="100%" alt="Divider" />
+<img src="./assets/branding/divider.svg" width="100%" alt="Halfway Line Divider" />
 
-### `04` / GITHUB ACTIVITY
+### `04` / PITCH ANALYTICS &amp; CONTRIBUTION HEATMAP
 
-Deliberate, systematic work cadence focused on product architecture and shipping practical utilities.
+Every commit mapped onto a 53-week tactical pitch — from defensive build-up to clinical penalty-box shipping.
+
+<br/>
+
+<div align="center">
+  <img src="./assets/activity/heatmap.svg" width="100%" alt="53-Week Football Pitch Contribution Heatmap" />
+</div>
 
 <br/>
 
 <table width="100%" style="border-collapse: collapse;">
   <tr>
     <td width="50%" align="center">
-      <img src="./assets/activity/languages.svg" width="100%" alt="Core Language Distribution" />
+      <img src="./assets/activity/languages.svg" width="100%" alt="Latest Language Share - Possession Split" />
     </td>
     <td width="50%" align="center">
-      <img src="./assets/activity/cadence.svg" width="100%" alt="Product Development Cadence" />
+      <img src="./assets/activity/cadence.svg" width="100%" alt="Season Match Form and Momentum" />
     </td>
   </tr>
 </table>
@@ -263,35 +314,35 @@ Deliberate, systematic work cadence focused on product architecture and shipping
 <p align="center">
   <br/>
   <a href="https://github.com/stackbyRoy?tab=overview">
-    <b>Explore Complete Commit History &amp; Contribution Graph on GitHub ↗</b>
+    <b>Explore Complete Match History &amp; Contributions on GitHub ↗</b>
   </a>
 </p>
 
 <br/>
 
-<img src="./assets/branding/divider.svg" width="100%" alt="Divider" />
+<img src="./assets/branding/divider.svg" width="100%" alt="Halfway Line Divider" />
 
-### `05` / BEYOND CODE
+### `05` / OFF THE PITCH
 
-Outside software engineering and product design:
+Outside software engineering and tactical architecture:
 
 ```text
-INTERESTS : Formula 1 · Football · Gaming · Fiction
+PASSIONS  : Football (Soccer) · Formula 1 · Gaming · Fiction
 ```
 
 <br/>
 
-<img src="./assets/branding/divider.svg" width="100%" alt="Divider" />
+<img src="./assets/branding/divider.svg" width="100%" alt="Halfway Line Divider" />
 
-### `06` / CONNECT
+### `06` / SCOUTING &amp; CONNECT
 
-Open to discussing product engineering, collaboration opportunities, and thoughtful software challenges.
+Always open to product engineering collaborations, interesting system problems, and football talk.
 
 <br/>
 
 <div align="center">
 
-<h3>LET'S BUILD SOMETHING USEFUL.</h3>
+<h3>LET'S PUT ONE IN THE TOP CORNER.</h3>
 
 <br/>
 
@@ -319,7 +370,7 @@ Open to discussing product engineering, collaboration opportunities, and thought
 
 <br/>
 
-<sub><code>&lt; / built with intention &gt;</code></sub>
+<sub><code>&lt; / built with intention · matchday 2026 &gt;</code></sub>
 <br/>
 <sub><code>HTTP/2.0 200 OK</code></sub>
 
