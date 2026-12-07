@@ -262,7 +262,7 @@ Official technology logos framed inside dark animated matchday crests across eve
 <table width="100%" align="center">
   <tr>
     <td align="center" width="25%">
-      <img src="./assets/icons/animated/android.svg" width="44" height="44" alt="Android" /><br/>
+      <img src="./assets/icons/animated/android.svg" width="52" height="52" alt="Android" /><br/>
       <sub><b>Android</b></sub><br/>
       <kbd>Mobile SDK</kbd>
     </td>
