@@ -37,7 +37,7 @@
     <circle cx="13" cy="11" r="3" fill="#10B981">
       <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
     </circle>
-    <text x="23" y="14.5" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9" font-weight="600">305 TOUCHES · DEC 25 – DEC 26</text>
+    <text x="23" y="14.5" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9" font-weight="600">308 TOUCHES · DEC 25 – DEC 26</text>
   </g>
 
   <!-- Tactical Zone Headers above Pitch -->
@@ -435,7 +435,6 @@
     <circle cx="609.0" cy="248.7" r="1.35" fill="#1E2836" opacity="0.65" />
     <circle cx="609.0" cy="280.0" r="1.35" fill="#1E2836" opacity="0.65" />
     <circle cx="620.0" cy="92.0" r="1.35" fill="#1E2836" opacity="0.65" />
-    <circle cx="620.0" cy="186.0" r="1.35" fill="#1E2836" opacity="0.65" />
     <circle cx="620.0" cy="217.3" r="1.35" fill="#1E2836" opacity="0.65" />
     <circle cx="620.0" cy="248.7" r="1.35" fill="#1E2836" opacity="0.65" />
     <circle cx="620.0" cy="280.0" r="1.35" fill="#1E2836" opacity="0.65" />
@@ -450,6 +449,7 @@
     <circle cx="400.0" cy="217.3" r="17.0" fill="#10B981" fill-opacity="0.56" />
     <circle cx="499.0" cy="92.0" r="17.0" fill="#10B981" fill-opacity="0.56" />
     <circle cx="598.0" cy="154.7" r="17.0" fill="#10B981" fill-opacity="0.56" />
+    <circle cx="620.0" cy="186.0" r="17.0" fill="#10B981" fill-opacity="0.56" />
     <circle cx="378.0" cy="217.3" r="21.0" fill="#F59E0B" fill-opacity="0.64" />
     <circle cx="477.0" cy="154.7" r="21.0" fill="#F59E0B" fill-opacity="0.64" />
     <circle cx="499.0" cy="280.0" r="21.0" fill="#F59E0B" fill-opacity="0.64" />
@@ -494,28 +494,28 @@
       <animateMotion dur="6.8s" repeatCount="indefinite" path="M 169.0 186.0 L 400.0 154.7 L 488.0 217.3 L 620.0 154.7" />
     </circle>
     <circle cx="169.0" cy="186.0" r="4.0" stroke="#F59E0B" stroke-width="1.3" fill="none">
-      <animate attributeName="r" values="4.0;14;4.0" dur="3.2s" begin="1.35s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values="0.9;0;0.9" dur="3.2s" begin="1.35s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="477.0" cy="123.3" r="4.0" stroke="#F59E0B" stroke-width="1.3" fill="none">
       <animate attributeName="r" values="4.0;14;4.0" dur="3.2s" begin="0.00s" repeatCount="indefinite" />
       <animate attributeName="opacity" values="0.9;0;0.9" dur="3.2s" begin="0.00s" repeatCount="indefinite" />
     </circle>
-    <circle cx="400.0" cy="154.7" r="4.0" stroke="#F97316" stroke-width="1.3" fill="none">
+    <circle cx="477.0" cy="123.3" r="4.0" stroke="#F59E0B" stroke-width="1.3" fill="none">
       <animate attributeName="r" values="4.0;14;4.0" dur="3.2s" begin="0.45s" repeatCount="indefinite" />
       <animate attributeName="opacity" values="0.9;0;0.9" dur="3.2s" begin="0.45s" repeatCount="indefinite" />
     </circle>
-    <circle cx="488.0" cy="217.3" r="4.0" stroke="#F97316" stroke-width="1.3" fill="none">
+    <circle cx="400.0" cy="154.7" r="4.0" stroke="#F97316" stroke-width="1.3" fill="none">
       <animate attributeName="r" values="4.0;14;4.0" dur="3.2s" begin="0.90s" repeatCount="indefinite" />
       <animate attributeName="opacity" values="0.9;0;0.9" dur="3.2s" begin="0.90s" repeatCount="indefinite" />
     </circle>
-    <circle cx="620.0" cy="123.3" r="5.5" stroke="#EF4444" stroke-width="1.3" fill="none">
-      <animate attributeName="r" values="5.5;22;5.5" dur="3.2s" begin="1.35s" repeatCount="indefinite" />
+    <circle cx="488.0" cy="217.3" r="4.0" stroke="#F97316" stroke-width="1.3" fill="none">
+      <animate attributeName="r" values="4.0;14;4.0" dur="3.2s" begin="1.35s" repeatCount="indefinite" />
       <animate attributeName="opacity" values="0.9;0;0.9" dur="3.2s" begin="1.35s" repeatCount="indefinite" />
     </circle>
-    <circle cx="620.0" cy="154.7" r="5.5" stroke="#EF4444" stroke-width="1.3" fill="none">
+    <circle cx="620.0" cy="123.3" r="5.5" stroke="#EF4444" stroke-width="1.3" fill="none">
       <animate attributeName="r" values="5.5;22;5.5" dur="3.2s" begin="0.00s" repeatCount="indefinite" />
       <animate attributeName="opacity" values="0.9;0;0.9" dur="3.2s" begin="0.00s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="620.0" cy="154.7" r="5.5" stroke="#EF4444" stroke-width="1.3" fill="none">
+      <animate attributeName="r" values="5.5;22;5.5" dur="3.2s" begin="0.45s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.9;0;0.9" dur="3.2s" begin="0.45s" repeatCount="indefinite" />
     </circle>
     <circle cx="400.0" cy="186.0" r="3.1" fill="#38BDF8" stroke="#090C11" stroke-width="1.1" />
     <circle cx="422.0" cy="92.0" r="3.1" fill="#38BDF8" stroke="#090C11" stroke-width="1.1" />
@@ -525,6 +525,7 @@
     <circle cx="400.0" cy="217.3" r="3.1" fill="#38BDF8" stroke="#090C11" stroke-width="1.1" />
     <circle cx="499.0" cy="92.0" r="3.1" fill="#38BDF8" stroke="#090C11" stroke-width="1.1" />
     <circle cx="598.0" cy="154.7" r="3.1" fill="#38BDF8" stroke="#090C11" stroke-width="1.1" />
+    <circle cx="620.0" cy="186.0" r="3.1" fill="#38BDF8" stroke="#090C11" stroke-width="1.1" />
     <circle cx="378.0" cy="217.3" r="3.1" fill="#10B981" stroke="#090C11" stroke-width="1.1" />
     <circle cx="477.0" cy="154.7" r="3.1" fill="#10B981" stroke="#090C11" stroke-width="1.1" />
     <circle cx="499.0" cy="280.0" r="3.1" fill="#10B981" stroke="#090C11" stroke-width="1.1" />
@@ -541,7 +542,7 @@
     <circle cx="620.0" cy="154.7" r="5.5" fill="#EF4444" stroke="#090C11" stroke-width="1.1" />
     <circle cx="620.0" cy="154.7" r="2.1" fill="#FEF08A" />
     <rect x="506.0" y="126.7" width="104.0" height="17" rx="3.5" fill="#0A0D13" fill-opacity="0.92" stroke="#EF4444" stroke-opacity="0.75" stroke-width="0.9" />
-    <text x="558.0" y="138.2" text-anchor="middle" fill="#FDE047" font-family="'Geist Mono', monospace" font-size="8" font-weight="700">PEAK: 207 (DEC 08)</text>
+    <text x="558.0" y="138.2" text-anchor="middle" fill="#FDE047" font-family="'Geist Mono', monospace" font-size="8" font-weight="700">PEAK: 208 (DEC 08)</text>
   </g>
 
   <!-- Right Sidebar: Season KPI & Day-of-Week Pitch Channel Split -->
@@ -549,14 +550,14 @@
     <rect x="652" y="74" width="202" height="224" rx="8" fill="#11151E" stroke="#222834" stroke-width="1" />
     <text x="668" y="94" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="1">MATCH REPORT</text>
 
-    <text x="668" y="121" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="22" font-weight="700">305</text>
+    <text x="668" y="121" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="22" font-weight="700">308</text>
     <text x="722" y="116" fill="#8E96A4" font-family="'Geist Mono', monospace" font-size="8.5">TOTAL PUBLIC</text>
     <text x="722" y="127" fill="#525866" font-family="'Geist Mono', monospace" font-size="8">CONTRIBUTIONS</text>
 
-    <text x="668" y="152" fill="#38BDF8" font-family="'Geist', 'Inter', sans-serif" font-size="16" font-weight="700">21</text>
+    <text x="668" y="152" fill="#38BDF8" font-family="'Geist', 'Inter', sans-serif" font-size="16" font-weight="700">22</text>
     <text x="668" y="164" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8">MATCHDAYS</text>
 
-    <text x="752" y="152" fill="#EF4444" font-family="'Geist', 'Inter', sans-serif" font-size="16" font-weight="700">207</text>
+    <text x="752" y="152" fill="#EF4444" font-family="'Geist', 'Inter', sans-serif" font-size="16" font-weight="700">208</text>
     <text x="752" y="164" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8">PEAK (DEC 08)</text>
 
     <line x1="668" y1="173" x2="840" y2="173" stroke="#1E2430" stroke-width="1" />
@@ -568,16 +569,16 @@
     <text x="840" y="203.0" text-anchor="end" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="8">3</text>
     <text x="668" y="217.5" fill="#8E96A4" font-family="'Geist Mono', monospace" font-size="8">MON</text>
     <rect x="698" y="210.5" width="86" height="7" rx="2" fill="#181E29" />
-    <rect x="698" y="210.5" width="18.2" height="7" rx="2" fill="#2F80ED" />
+    <rect x="698" y="210.5" width="18.1" height="7" rx="2" fill="#2F80ED" />
     <text x="840" y="217.5" text-anchor="end" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="8">47</text>
     <text x="668" y="232.0" fill="#8E96A4" font-family="'Geist Mono', monospace" font-size="8">TUE</text>
     <rect x="698" y="225.0" width="86" height="7" rx="2" fill="#181E29" />
     <rect x="698" y="225.0" width="86.0" height="7" rx="2" fill="#EF4444" />
-    <text x="840" y="232.0" text-anchor="end" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="8">222</text>
+    <text x="840" y="232.0" text-anchor="end" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="8">223</text>
     <text x="668" y="246.5" fill="#8E96A4" font-family="'Geist Mono', monospace" font-size="8">WED</text>
     <rect x="698" y="239.5" width="86" height="7" rx="2" fill="#181E29" />
-    <rect x="698" y="239.5" width="2.7" height="7" rx="2" fill="#38BDF8" />
-    <text x="840" y="246.5" text-anchor="end" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="8">7</text>
+    <rect x="698" y="239.5" width="3.5" height="7" rx="2" fill="#38BDF8" />
+    <text x="840" y="246.5" text-anchor="end" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="8">9</text>
     <text x="668" y="261.0" fill="#8E96A4" font-family="'Geist Mono', monospace" font-size="8">THU</text>
     <rect x="698" y="254.0" width="86" height="7" rx="2" fill="#181E29" />
     <rect x="698" y="254.0" width="5.4" height="7" rx="2" fill="#2F80ED" />
@@ -594,7 +595,7 @@
 
   <!-- Bottom Footer & Thermal Intensity Scale -->
   <g font-family="'Geist Mono', monospace" font-size="8.5">
-    <text x="34" y="340" fill="#525866">TOP MONTH: <tspan fill="#CBD5E1">DEC '26 (243)</tspan>  ·  SOURCE: GITHUB PUBLIC CONTRIBUTIONS</text>
+    <text x="34" y="340" fill="#525866">TOP MONTH: <tspan fill="#CBD5E1">DEC '26 (246)</tspan>  ·  SOURCE: GITHUB PUBLIC CONTRIBUTIONS</text>
 
     <g transform="translate(596, 332)">
       <text x="0" y="8" fill="#64748B">THERMAL</text>
