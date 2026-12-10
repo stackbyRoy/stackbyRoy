@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -33,61 +34,62 @@ import urllib.request
 
 
 # ---------------------------------------------------------------------------
-# Latest Verified Telemetry Snapshot (2026-12-08, non-fork source analysis)
+# Latest Verified Telemetry Snapshot (2026-12-10, non-fork source analysis)
 # Can be refreshed live at any time via `--fetch`.
 # ---------------------------------------------------------------------------
 DEFAULT_TELEMETRY = {
     "username": "stackbyRoy",
     "window_label": "DEC '25 – DEC '26",
-    "total_contributions": 193,
-    "active_days": 16,
-    "peak_day": {"date": "2026-12-08", "count": 110, "label": "DEC 08"},
-    "top_month": {"label": "DEC '26", "count": 146},
+    "zone_labels": ("DEC–MAR", "APR–AUG", "SEP–DEC"),
+    "total_contributions": 358,
+    "active_days": 23,
+    "peak_day": {"date": "2026-12-08", "count": 208, "label": "DEC 08"},
+    "top_month": {"label": "DEC '26", "count": 296},
     "total_weeks": 53,
-    "public_repos": 8,
+    "public_repos": 9,
     "original_repos": 7,
-    "total_bytes": 1390794,
-    "active_repos_label": "BracketX · ArrowJam",
-    "last_match_label": "Dec 08, 2026",
-    "current_streak": {"days": 2, "start": "DEC 07", "end": "DEC 08, 2026"},
-    "longest_streak": {"days": 2, "start": "DEC 07", "end": "DEC 08, 2026"},
+    "total_bytes": 1499909,
+    "active_repos_label": "ArrowJam · BracketX",
+    "last_match_label": "Dec 10, 2026",
+    "current_streak": {"days": 4, "start": "DEC 07", "end": "DEC 10, 2026"},
+    "longest_streak": {"days": 4, "start": "DEC 07", "end": "DEC 10, 2026"},
     "last_calendar_year": {"year": 2025, "count": 0},
-    "current_calendar_year": {"year": 2026, "count": 193},
+    "current_calendar_year": {"year": 2026, "count": 358},
     "languages": [
         {
             "name": "Kotlin",
-            "bytes": 889580,
-            "pct": 64.0,
+            "bytes": 946443,
+            "pct": 63.1,
             "color": "#2F80ED",
             "note": "ArrowJam · BracketX · Annota",
         },
         {
             "name": "TypeScript",
-            "bytes": 219064,
-            "pct": 15.7,
+            "bytes": 218987,
+            "pct": 14.6,
             "color": "#38BDF8",
             "note": "BracketX Web Portal",
         },
         {
             "name": "Web (HTML/CSS/JS)",
-            "bytes": 148439,
-            "pct": 10.7,
+            "bytes": 148491,
+            "pct": 9.9,
             "color": "#10B981",
             "note": "Portfolio · Web UI",
         },
         {
-            "name": "PLpgSQL",
-            "bytes": 79157,
-            "pct": 5.7,
-            "color": "#818CF8",
-            "note": "Supabase RLS & Schema",
-        },
-        {
             "name": "Python",
-            "bytes": 54554,
-            "pct": 3.9,
+            "bytes": 106493,
+            "pct": 7.1,
             "color": "#F59E0B",
             "note": "MinimalPlayer · Tooling",
+        },
+        {
+            "name": "PLpgSQL",
+            "bytes": 79495,
+            "pct": 5.3,
+            "color": "#818CF8",
+            "note": "Supabase RLS & Schema",
         },
     ],
     "monthly_series": [
@@ -138,13 +140,17 @@ DEFAULT_TELEMETRY = {
 # ---------------------------------------------------------------------------
 # Live GitHub Fetcher (Optional `--fetch` mode)
 # ---------------------------------------------------------------------------
-def _http_get(url: str) -> str:
-    headers = {"User-Agent": "stackbyRoy-profile-generator/2.0"}
+def _http_get(url: str, timeout: float = 12.0) -> str:
+    headers = {
+        "User-Agent": "stackbyRoy-profile-generator/2.0",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+    }
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if token and "api.github.com" in url:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", "ignore")
 
 
@@ -186,23 +192,72 @@ def _fmt_span(start_s: str, end_s: str) -> tuple[str, str]:
     return (sd.strftime("%b %d").upper(), ed.strftime("%b %d, %Y").upper())
 
 
-def fetch_live_telemetry(username: str = "stackbyRoy") -> dict:
-    """Fetch live public repo languages, multi-year contributions, and streaks from GitHub."""
-    data = json.loads(json.dumps(DEFAULT_TELEMETRY))
-    data["username"] = username
-    created_year = datetime.now(timezone.utc).year - 1
+def _fetch_repo_summary_html(username: str) -> dict:
+    """Rate-limit-free HTML fallback for repo counts and active non-fork repositories."""
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        all_fut = pool.submit(_http_get, f"https://github.com/{username}?tab=repositories")
+        src_fut = pool.submit(_http_get, f"https://github.com/{username}?tab=repositories&type=source")
+        all_html = all_fut.result()
+        src_html = src_fut.result()
 
+    src_repos = re.findall(r'itemprop="name codeRepository"[^>]*>\s*([^<\s]+)\s*<', src_html)
+    all_repos = re.findall(r'itemprop="name codeRepository"[^>]*>\s*([^<\s]+)\s*<', all_html)
+    cnt_m = re.search(r'Repositories\s*<span[^>]*class="Counter"[^>]*>(\d+)<', all_html)
+
+    result: dict = {}
+    if cnt_m:
+        result["public_repos"] = int(cnt_m.group(1))
+    elif all_repos:
+        result["public_repos"] = len(all_repos)
+    if src_repos:
+        result["original_repos"] = len(src_repos)
+        recent = [
+            name for name in src_repos
+            if name.lower() not in (username.lower(), f"{username.lower()}.github.io")
+        ]
+        if recent:
+            result["active_repos_label"] = " · ".join(recent[:2])
+    return result
+
+
+def _fetch_repo_telemetry(username: str, include_languages: bool) -> dict:
+    """Fetch public repository counts and optionally per-repo language totals in parallel."""
+    has_token = bool(os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"))
+    if not include_languages and not has_token:
+        return _fetch_repo_summary_html(username)
+
+    result: dict = {}
     try:
-        user_info = json.loads(_http_get(f"https://api.github.com/users/{username}"))
-        created_year = int(user_info.get("created_at", f"{created_year}-01-01")[:4])
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            user_fut = pool.submit(_http_get, f"https://api.github.com/users/{username}")
+            repos_fut = pool.submit(_http_get, f"https://api.github.com/users/{username}/repos?per_page=100&sort=pushed")
+            user_info = json.loads(user_fut.result())
+            repos = json.loads(repos_fut.result())
+    except urllib.error.HTTPError as exc:
+        if exc.code in (403, 429) and not include_languages:
+            return _fetch_repo_summary_html(username)
+        raise
 
-        repos = json.loads(_http_get(f"https://api.github.com/users/{username}/repos?per_page=100&sort=pushed"))
-        non_fork_repos = [r for r in repos if not r.get("fork")]
+    result["created_year"] = int(user_info.get("created_at", "2026-01-01")[:4])
+    non_fork_repos = [r for r in repos if not r.get("fork")]
+    result["public_repos"] = len(repos)
+    result["original_repos"] = len(non_fork_repos)
+
+    recent = [
+        r["name"]
+        for r in sorted(non_fork_repos, key=lambda x: x.get("pushed_at", ""), reverse=True)
+        if r["name"].lower() not in (username.lower(), f"{username.lower()}.github.io")
+    ]
+    if recent:
+        result["active_repos_label"] = " · ".join(recent[:2])
+
+    if include_languages and non_fork_repos:
+        with ThreadPoolExecutor(max_workers=min(8, len(non_fork_repos))) as pool:
+            repo_lang_maps = list(pool.map(lambda r: json.loads(_http_get(r["languages_url"])), non_fork_repos))
+
         lang_bytes: dict[str, int] = defaultdict(int)
         lang_repos: dict[str, list[str]] = defaultdict(list)
-
-        for repo in non_fork_repos:
-            r_langs = json.loads(_http_get(repo["languages_url"]))
+        for repo, r_langs in zip(non_fork_repos, repo_lang_maps):
             for lang, b in r_langs.items():
                 lang_bytes[lang] += b
                 if repo["name"] not in lang_repos[lang]:
@@ -217,8 +272,9 @@ def fetch_live_telemetry(username: str = "stackbyRoy") -> dict:
         if web_bytes > 0:
             grouped_bytes["Web (HTML/CSS/JS)"] = web_bytes
 
-        sorted_groups = sorted(grouped_bytes.items(), key=lambda x: -x[1])[:5]
-        other_bytes = sum(b for _, b in sorted(grouped_bytes.items(), key=lambda x: -x[1])[5:])
+        ranked = sorted(grouped_bytes.items(), key=lambda x: (-x[1], x[0]))
+        sorted_groups = ranked[:5]
+        other_bytes = sum(b for _, b in ranked[5:])
         if other_bytes > 0 and sorted_groups:
             sorted_groups[-1] = (sorted_groups[-1][0], sorted_groups[-1][1] + other_bytes)
 
@@ -239,10 +295,8 @@ def fetch_live_telemetry(username: str = "stackbyRoy") -> dict:
                 "PLpgSQL": "Supabase RLS & Schema",
                 "Python": "MinimalPlayer · Tooling",
             }
-            data["public_repos"] = len(repos)
-            data["original_repos"] = len(non_fork_repos)
-            data["total_bytes"] = sum(lang_bytes.values())
-            data["languages"] = [
+            result["total_bytes"] = sum(lang_bytes.values())
+            result["languages"] = [
                 {
                     "name": name,
                     "bytes": b,
@@ -253,27 +307,113 @@ def fetch_live_telemetry(username: str = "stackbyRoy") -> dict:
                 for name, b in sorted_groups
             ]
 
-        recent = [
-            r["name"]
-            for r in sorted(non_fork_repos, key=lambda x: x.get("pushed_at", ""), reverse=True)
-            if r["name"].lower() not in (username.lower(), f"{username.lower()}.github.io")
-        ]
-        if recent:
-            data["active_repos_label"] = " · ".join(recent[:2])
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
-        print(f"Warning: GitHub REST API unavailable ({exc}); keeping cached language/repo snapshot.")
+    return result
 
-    # Fetch explicit calendar years so prior year, current year, streaks, and fresh today counts are exact
-    today_utc = datetime.now(timezone.utc).date()
-    end_cap = today_utc + timedelta(days=1)
-    first_year = min(created_year, today_utc.year - 1)
+
+def _fetch_contributions_map(
+    username: str,
+    include_history: bool,
+    created_year: int | None = None,
+) -> dict[str, tuple[int, int]]:
+    """Fetch rolling 53-week contributions in 1 request, plus prior years in parallel if needed."""
+    rolling_html = _http_get(f"https://github.com/users/{username}/contributions")
     all_days: dict[str, tuple[int, int]] = {}
-    for year in range(first_year, end_cap.year + 1):
-        yr_html = _http_get(f"https://github.com/users/{username}/contributions?from={year}-01-01&to={year}-12-31")
-        for d_str, lvl, cnt in _parse_contrib_html(yr_html):
-            all_days[d_str] = (lvl, cnt)
+    for d_str, lvl, cnt in _parse_contrib_html(rolling_html):
+        all_days[d_str] = (lvl, cnt)
+
+    if not include_history or not all_days:
+        return all_days
+
+    today_utc = datetime.now(timezone.utc).date()
+    min_date = min(all_days.keys())
+    year_links = {int(y) for y in re.findall(r"year-link-(\d{4})", rolling_html)}
+    if created_year is not None:
+        first_year = min(created_year, today_utc.year - 1)
+        year_links.update(range(first_year, today_utc.year + 1))
+
+    extra_years = sorted(
+        y for y in year_links if y <= today_utc.year + 1 and min_date > f"{y}-01-01"
+    )
+    if extra_years:
+        with ThreadPoolExecutor(max_workers=min(4, len(extra_years))) as pool:
+            year_htmls = list(
+                pool.map(
+                    lambda yr: _http_get(f"https://github.com/users/{username}/contributions?from={yr}-01-01&to={yr}-12-31"),
+                    extra_years,
+                )
+            )
+        for yr_html in year_htmls:
+            for d_str, lvl, cnt in _parse_contrib_html(yr_html):
+                all_days[d_str] = (lvl, cnt)
+
+    return all_days
+
+
+def fetch_live_telemetry(
+    username: str = "stackbyRoy",
+    *,
+    include_repos: bool = True,
+    include_languages: bool = True,
+    include_contributions: bool = True,
+    include_history: bool = True,
+) -> dict:
+    """Fetch live public repo languages, multi-year contributions, and streaks from GitHub."""
+    data = json.loads(json.dumps(DEFAULT_TELEMETRY))
+    data["username"] = username
+    data["_languages_live"] = False
+    created_year: int | None = None
+
+    repo_fut = None
+    contrib_fut = None
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        if include_repos:
+            repo_fut = pool.submit(_fetch_repo_telemetry, username, include_languages)
+        if include_contributions:
+            contrib_fut = pool.submit(_fetch_contributions_map, username, include_history, None)
+
+        if repo_fut is not None:
+            try:
+                repo_data = repo_fut.result()
+                created_year = repo_data.pop("created_year", None)
+                if "languages" in repo_data:
+                    data["_languages_live"] = True
+                data.update(repo_data)
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+                if not include_contributions:
+                    raise
+                print(f"Warning: GitHub REST API unavailable ({exc}); using HTML repo summary fallback.")
+                try:
+                    data.update(_fetch_repo_summary_html(username))
+                except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
+                    pass
+
+        all_days = contrib_fut.result() if contrib_fut is not None else {}
+
+    # Backfill earlier calendar years if REST API revealed an older account creation year
+    if include_contributions and include_history and created_year is not None and all_days:
+        today_utc = datetime.now(timezone.utc).date()
+        min_date = min(all_days.keys())
+        missing_years = [
+            y for y in range(created_year, today_utc.year)
+            if min_date > f"{y}-01-01"
+        ]
+        if missing_years:
+            with ThreadPoolExecutor(max_workers=min(4, len(missing_years))) as pool:
+                year_htmls = list(
+                    pool.map(
+                        lambda yr: _http_get(f"https://github.com/users/{username}/contributions?from={yr}-01-01&to={yr}-12-31"),
+                        missing_years,
+                    )
+                )
+            for yr_html in year_htmls:
+                for d_str, lvl, cnt in _parse_contrib_html(yr_html):
+                    all_days[d_str] = (lvl, cnt)
+
+    if include_contributions and not all_days:
+        raise RuntimeError(f"Empty contributions payload for {username}")
 
     if all_days:
+        today_utc = datetime.now(timezone.utc).date()
         prev_year = today_utc.year - 1
         cur_year = today_utc.year
         prev_year_total = sum(cnt for d, (_, cnt) in all_days.items() if d.startswith(f"{prev_year}-"))
@@ -326,6 +466,15 @@ def fetch_live_telemetry(username: str = "stackbyRoy") -> dict:
         start_dt = end_sunday - timedelta(days=52 * 7)
 
         data["window_label"] = f"{start_dt.strftime('%b %y').upper()} – {end_dt.strftime('%b %y').upper()}"
+        z1_end = start_dt + timedelta(weeks=16)
+        z2_start = start_dt + timedelta(weeks=17)
+        z2_end = start_dt + timedelta(weeks=35)
+        z3_start = start_dt + timedelta(weeks=36)
+        data["zone_labels"] = (
+            f"{start_dt.strftime('%b').upper()}–{z1_end.strftime('%b').upper()}",
+            f"{z2_start.strftime('%b').upper()}–{z2_end.strftime('%b').upper()}",
+            f"{z3_start.strftime('%b').upper()}–{end_dt.strftime('%b').upper()}",
+        )
         data["total_weeks"] = 53
 
         monthly: dict[str, int] = defaultdict(int)
@@ -687,6 +836,7 @@ def generate_pitch_heatmap_svg(telemetry: dict) -> str:
     peak = telemetry.get("peak_day", {"label": "-", "count": 0})
     top_month = telemetry.get("top_month", {"label": "-", "count": 0})
     window_label = telemetry.get("window_label", "53-WEEK WINDOW")
+    zone_labels = telemetry.get("zone_labels", ("DEC–MAR", "APR–AUG", "SEP–DEC"))
     weekday_totals = telemetry.get("weekday_totals", [])
 
     # Pitch bounds inside 880x370 card
@@ -778,12 +928,13 @@ def generate_pitch_heatmap_svg(telemetry: dict) -> str:
     </circle>"""
             )
 
-    # Attacking trajectory path connecting key season bursts across the pitch
+    # Attacking trajectory path connecting peak bursts across rolling pitch zones
     key_clusters = []
-    for target_w in (11, 32, 40, 52):
-        matches = [c for c in active_cells if c["week"] == target_w]
+    band_edges = [0, total_weeks // 4, total_weeks // 2, (3 * total_weeks) // 4, total_weeks]
+    for b_start, b_end in zip(band_edges[:-1], band_edges[1:]):
+        matches = [c for c in active_cells if b_start <= c["week"] < b_end]
         if matches:
-            best = max(matches, key=lambda m: m["count"])
+            best = max(matches, key=lambda m: (m["count"], m["week"]))
             key_clusters.append((x_start + best["week"] * col_step, y_start + best["row"] * row_step))
     if len(key_clusters) >= 2:
         pts = " ".join(f"{'M' if i == 0 else 'L'} {x:.1f} {y:.1f}" for i, (x, y) in enumerate(key_clusters))
@@ -868,9 +1019,9 @@ def generate_pitch_heatmap_svg(telemetry: dict) -> str:
 
   <!-- Tactical Zone Headers above Pitch -->
   <g font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" fill="#525866">
-    <text x="134" y="66" text-anchor="middle">DEFENSIVE THIRD (DEC–MAR)</text>
-    <text x="334" y="66" text-anchor="middle">MIDFIELD ENGINE (APR–AUG)</text>
-    <text x="534" y="66" text-anchor="middle" fill="#64748B">FINAL THIRD / BOX (SEP–DEC)</text>
+    <text x="134" y="66" text-anchor="middle">DEFENSIVE THIRD ({zone_labels[0]})</text>
+    <text x="334" y="66" text-anchor="middle">MIDFIELD ENGINE ({zone_labels[1]})</text>
+    <text x="534" y="66" text-anchor="middle" fill="#64748B">FINAL THIRD / BOX ({zone_labels[2]})</text>
   </g>
 
   <!-- Pitch Canvas -->
@@ -935,9 +1086,9 @@ def generate_pitch_heatmap_svg(telemetry: dict) -> str:
     <rect x="652" y="74" width="202" height="224" rx="8" fill="#11151E" stroke="#222834" stroke-width="1" />
     <text x="668" y="94" fill="#2F80ED" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="1">MATCH REPORT</text>
 
-    <text x="668" y="121" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="22" font-weight="700">{total_contribs}</text>
-    <text x="722" y="116" fill="#8E96A4" font-family="'Geist Mono', monospace" font-size="8.5">TOTAL PUBLIC</text>
-    <text x="722" y="127" fill="#525866" font-family="'Geist Mono', monospace" font-size="8">CONTRIBUTIONS</text>
+    <text x="668" y="121" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="{20 if total_contribs >= 1000 else 22}" font-weight="700">{total_contribs}</text>
+    <text x="{728 if total_contribs >= 1000 else 722}" y="116" fill="#8E96A4" font-family="'Geist Mono', monospace" font-size="8.5">TOTAL PUBLIC</text>
+    <text x="{728 if total_contribs >= 1000 else 722}" y="127" fill="#525866" font-family="'Geist Mono', monospace" font-size="8">CONTRIBUTIONS</text>
 
     <text x="668" y="152" fill="#38BDF8" font-family="'Geist', 'Inter', sans-serif" font-size="16" font-weight="700">{active_days}</text>
     <text x="668" y="164" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8">MATCHDAYS</text>
@@ -1586,8 +1737,10 @@ def main() -> None:
         f.write(generate_pitch_heatmap_svg(telemetry))
     with open("assets/activity/streak.svg", "w", encoding="utf-8") as f:
         f.write(generate_streak_card_svg(telemetry))
-    with open("assets/activity/languages.svg", "w", encoding="utf-8") as f:
-        f.write(generate_languages_card_svg(telemetry))
+    lang_path = "assets/activity/languages.svg"
+    if not args.fetch or telemetry.get("_languages_live") or not os.path.exists(lang_path):
+        with open(lang_path, "w", encoding="utf-8") as f:
+            f.write(generate_languages_card_svg(telemetry))
     with open("assets/activity/cadence.svg", "w", encoding="utf-8") as f:
         f.write(generate_activity_card_svg(telemetry))
     print("Generated pitch hit map, streak honours, language share, and match form SVGs.")

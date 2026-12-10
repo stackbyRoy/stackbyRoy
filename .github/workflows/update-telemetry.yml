@@ -1,18 +1,27 @@
+
 name: Refresh Pitch Telemetry
 
 on:
   schedule:
-    - cron: "0 */4 * * *"
+    # Run every 5 minutes on off-peak minutes so GitHub Actions does not delay at :00
+    - cron: "2-59/5 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [refresh-telemetry]
   push:
-    paths:
-      - "scripts/generate_assets.py"
+    branches:
+      - main
 
 permissions:
   contents: write
 
+concurrency:
+  group: refresh-pitch-telemetry
+  cancel-in-progress: false
+
 jobs:
   update-assets:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -35,5 +44,14 @@ jobs:
           git add assets/activity/ assets/branding/hero_header.svg
           if ! git diff --cached --quiet; then
             git commit -m "chore(telemetry): auto-refresh pitch hit map, streaks, and language share"
-            git push
+            if ! git push; then
+              git fetch origin "${{ github.ref_name }}"
+              git reset --hard "origin/${{ github.ref_name }}"
+              python scripts/generate_assets.py --fetch
+              git add assets/activity/ assets/branding/hero_header.svg
+              if ! git diff --cached --quiet; then
+                git commit -m "chore(telemetry): auto-refresh pitch hit map, streaks, and language share"
+                git push
+              fi
+            fi
           fi
