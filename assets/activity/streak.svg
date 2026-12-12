@@ -36,8 +36,8 @@
   <g transform="translate(28, 44)">
     <rect x="0" y="0" width="262" height="114" rx="8" fill="#11151E" stroke="#222834" stroke-width="1" />
     <text x="16" y="22" fill="#10B981" font-family="'Geist Mono', monospace" font-size="9" font-weight="600" letter-spacing="0.9">UNBEATEN RUN</text>
-    <rect x="192" y="10" width="54" height="16" rx="3" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-width="0.8" />
-    <text x="219" y="21" text-anchor="middle" fill="#10B981" font-family="'Geist Mono', monospace" font-size="8" font-weight="600">IN PLAY</text>
+    <rect x="192" y="10" width="54" height="16" rx="3" fill="#64748B" fill-opacity="0.14" stroke="#64748B" stroke-width="0.8" />
+    <text x="219" y="21" text-anchor="middle" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8" font-weight="600">IDLE</text>
 
     <!-- Animated Pitch Ring Indicator -->
     <circle cx="38" cy="60" r="18" stroke="#1E293B" stroke-width="3.2" />
@@ -48,9 +48,9 @@
       <animate attributeName="r" values="3.5;5.5;3.5" dur="2.4s" repeatCount="indefinite" />
     </circle>
 
-    <text x="70" y="61" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="27" font-weight="700">4 <tspan font-size="11" fill="#94A3B8" font-family="'Geist Mono', monospace">MATCHDAYS</tspan></text>
+    <text x="70" y="61" fill="#F5F5F7" font-family="'Geist', 'Inter', sans-serif" font-size="27" font-weight="700">0 <tspan font-size="11" fill="#94A3B8" font-family="'Geist Mono', monospace">MATCHDAYS</tspan></text>
     <text x="70" y="79" fill="#64748B" font-family="'Geist Mono', monospace" font-size="8.5">CURRENT STREAK</text>
-    <text x="16" y="101" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5">DEC 07 – DEC 10, 2026</text>
+    <text x="16" y="101" fill="#94A3B8" font-family="'Geist Mono', monospace" font-size="8.5">AWAITING KICKOFF</text>
   </g>
 
   <!-- Column 2: Record Win Streak (Longest Streak) -->
