@@ -56,22 +56,22 @@
   <g>
     <text x="22" y="144" fill="#525866" font-family="'Geist Mono', monospace" font-size="8" font-weight="600">MONTHLY OUTPUT MOMENTUM (13M)</text>
     <line x1="26" y1="202" x2="404" y2="202" stroke="#1E2532" stroke-width="1" />
-    <path d="M 26.0 202.0 L 26.0 202.0 L 57.5 202.0 L 89.0 200.5 L 120.5 202.0 L 152.0 202.0 L 183.5 202.0 L 215.0 202.0 L 246.5 199.6 L 278.0 201.0 L 309.5 197.6 L 341.0 202.0 L 372.5 201.2 L 404.0 154.0 L 404.0 202.0 Z" fill="url(#sparkFill)" />
-    <polyline points="26.0,202.0 57.5,202.0 89.0,200.5 120.5,202.0 152.0,202.0 183.5,202.0 215.0,202.0 246.5,199.6 278.0,201.0 309.5,197.6 341.0,202.0 372.5,201.2 404.0,154.0" stroke="#1E3A5F" stroke-width="1.4" />
-    <path d="M 26.0 202.0 L 57.5 202.0 L 89.0 200.5 L 120.5 202.0 L 152.0 202.0 L 183.5 202.0 L 215.0 202.0 L 246.5 199.6 L 278.0 201.0 L 309.5 197.6 L 341.0 202.0 L 372.5 201.2 L 404.0 154.0" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spark-line" />
+    <path d="M 26.0 202.0 L 26.0 202.0 L 55.1 202.0 L 84.2 200.5 L 113.2 202.0 L 142.3 202.0 L 171.4 202.0 L 200.5 202.0 L 229.5 199.6 L 258.6 201.0 L 287.7 197.6 L 316.8 202.0 L 345.8 201.2 L 374.9 154.0 L 404.0 202.0 L 404.0 202.0 Z" fill="url(#sparkFill)" />
+    <polyline points="26.0,202.0 55.1,202.0 84.2,200.5 113.2,202.0 142.3,202.0 171.4,202.0 200.5,202.0 229.5,199.6 258.6,201.0 287.7,197.6 316.8,202.0 345.8,201.2 374.9,154.0 404.0,202.0" stroke="#1E3A5F" stroke-width="1.4" />
+    <path d="M 26.0 202.0 L 55.1 202.0 L 84.2 200.5 L 113.2 202.0 L 142.3 202.0 L 171.4 202.0 L 200.5 202.0 L 229.5 199.6 L 258.6 201.0 L 287.7 197.6 L 316.8 202.0 L 345.8 201.2 L 374.9 154.0 L 404.0 202.0" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="spark-line" />
     <text x="26.0" y="213" text-anchor="start" fill="#525866" font-family="'Geist Mono', monospace" font-size="7.5">D'25</text>
-    <circle cx="89.0" cy="200.5" r="2.5" fill="#38BDF8" />
-    <text x="120.5" y="213" text-anchor="middle" fill="#525866" font-family="'Geist Mono', monospace" font-size="7.5">M</text>
-    <text x="215.0" y="213" text-anchor="middle" fill="#525866" font-family="'Geist Mono', monospace" font-size="7.5">J</text>
-    <circle cx="246.5" cy="199.6" r="2.5" fill="#38BDF8" />
-    <circle cx="278.0" cy="201.0" r="2.5" fill="#38BDF8" />
-    <circle cx="309.5" cy="197.6" r="2.5" fill="#F59E0B" />
-    <text x="309.5" y="213" text-anchor="middle" fill="#525866" font-family="'Geist Mono', monospace" font-size="7.5">S</text>
-    <circle cx="372.5" cy="201.2" r="2.5" fill="#38BDF8" />
-    <circle cx="404.0" cy="154.0" r="3.5" fill="#EF4444" />
-    <text x="404.0" y="213" text-anchor="end" fill="#525866" font-family="'Geist Mono', monospace" font-size="7.5">D'26</text>
+    <circle cx="84.2" cy="200.5" r="2.5" fill="#38BDF8" />
+    <text x="113.2" y="213" text-anchor="middle" fill="#525866" font-family="'Geist Mono', monospace" font-size="7.5">M</text>
+    <text x="200.5" y="213" text-anchor="middle" fill="#525866" font-family="'Geist Mono', monospace" font-size="7.5">J</text>
+    <circle cx="229.5" cy="199.6" r="2.5" fill="#38BDF8" />
+    <circle cx="258.6" cy="201.0" r="2.5" fill="#38BDF8" />
+    <circle cx="287.7" cy="197.6" r="2.5" fill="#F59E0B" />
+    <text x="287.7" y="213" text-anchor="middle" fill="#525866" font-family="'Geist Mono', monospace" font-size="7.5">S</text>
+    <circle cx="345.8" cy="201.2" r="2.5" fill="#38BDF8" />
+    <circle cx="374.9" cy="154.0" r="3.5" fill="#EF4444" />
+    <text x="404.0" y="213" text-anchor="end" fill="#525866" font-family="'Geist Mono', monospace" font-size="7.5">J'27</text>
     <!-- Pulsing Peak Beacon -->
-    <circle cx="404.0" cy="154.0" r="4" stroke="#EF4444" stroke-width="1.2">
+    <circle cx="404.0" cy="202.0" r="4" stroke="#EF4444" stroke-width="1.2">
       <animate attributeName="r" values="4;11;4" dur="2.5s" repeatCount="indefinite" />
       <animate attributeName="opacity" values="0.9;0;0.9" dur="2.5s" repeatCount="indefinite" />
     </circle>

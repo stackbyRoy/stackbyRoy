@@ -37,14 +37,14 @@
     <circle cx="13" cy="11" r="3" fill="#10B981">
       <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
     </circle>
-    <text x="23" y="14.5" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9" font-weight="600">359 TOUCHES · DEC 25 – DEC 26</text>
+    <text x="23" y="14.5" fill="#CBD5E1" font-family="'Geist Mono', monospace" font-size="9" font-weight="600">359 TOUCHES · DEC 25 – JAN 27</text>
   </g>
 
   <!-- Tactical Zone Headers above Pitch -->
   <g font-family="'Geist Mono', monospace" font-size="8.5" font-weight="600" fill="#525866">
     <text x="134" y="66" text-anchor="middle">DEFENSIVE THIRD (DEC–APR)</text>
     <text x="334" y="66" text-anchor="middle">MIDFIELD ENGINE (APR–AUG)</text>
-    <text x="534" y="66" text-anchor="middle" fill="#64748B">FINAL THIRD / BOX (SEP–DEC)</text>
+    <text x="534" y="66" text-anchor="middle" fill="#64748B">FINAL THIRD / BOX (SEP–JAN)</text>
   </g>
 
   <!-- Pitch Canvas -->
